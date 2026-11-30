@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="net-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070E" />
+      <stop offset="50%" stop-color="#080C1B" />
+      <stop offset="100%" stop-color="#05060D" />
+    </linearGradient>
+
+    <linearGradient id="synapse-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.8" />
+    </linearGradient>
+
+    <linearGradient id="synapse-violet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.8" />
+    </linearGradient>
+
+    <filter id="node-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <style>
+      @keyframes pulse-node-a {
+        0%, 100% { r: 6px; opacity: 0.7; }
+        50% { r: 9px; opacity: 1; }
+      }
+      @keyframes pulse-node-b {
+        0%, 100% { r: 5px; opacity: 0.6; }
+        50% { r: 8px; opacity: 1; }
+      }
+      @keyframes signal-move {
+        0% { stroke-dashoffset: 240; }
+        100% { stroke-dashoffset: 0; }
+      }
+      .node-glow-c {
+        animation: pulse-node-a 3s ease-in-out infinite;
+      }
+      .node-glow-v {
+        animation: pulse-node-b 3.5s ease-in-out infinite 0.5s;
+      }
+      .signal-fast {
+        stroke-dasharray: 12, 40;
+        animation: signal-move 3s linear infinite;
+      }
+      .signal-slow {
+        stroke-dasharray: 8, 30;
+        animation: signal-move 4.5s linear infinite;
+      }
+      .hud-label {
+        font-family: 'SF Mono', 'Fira Code', 'Roboto Mono', Menlo, Consolas, monospace;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+      }
+    </style>
+  </defs>
+
+  <!-- Container Box -->
+  <rect width="900" height="240" rx="14" fill="url(#net-bg)" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.2" />
+
+  <!-- Background Matrix Grid Dots -->
+  <g fill="#00E5FF" opacity="0.08">
+    <circle cx="100" cy="40" r="1" /><circle cx="200" cy="40" r="1" /><circle cx="300" cy="40" r="1" />
+    <circle cx="400" cy="40" r="1" /><circle cx="500" cy="40" r="1" /><circle cx="600" cy="40" r="1" />
+    <circle cx="700" cy="40" r="1" /><circle cx="800" cy="40" r="1" />
+    <circle cx="100" cy="200" r="1" /><circle cx="200" cy="200" r="1" /><circle cx="300" cy="200" r="1" />
+    <circle cx="400" cy="200" r="1" /><circle cx="500" cy="200" r="1" /><circle cx="600" cy="200" r="1" />
+    <circle cx="700" cy="200" r="1" /><circle cx="800" cy="200" r="1" />
+  </g>
+
+  <!-- Header HUD Tag -->
+  <g transform="translate(30, 26)">
+    <text x="0" y="0" fill="#00E5FF" class="hud-label" font-weight="700">&lt; NEURAL TOPOLOGY // MULTI-LAYER SYNAPSE &gt;</text>
+    <text x="750" y="0" fill="#8B5CF6" class="hud-label" text-anchor="end">PROPAGATION: FORWARD • LOSS: 0.0018</text>
+  </g>
+
+  <!-- Layer Column Coordinates:
+       L0 (Input): x = 140; y = 70, 120, 170
+       L1 (Hidden 1): x = 340; y = 55, 95, 145, 185
+       L2 (Hidden 2): x = 560; y = 55, 95, 145, 185
+       L3 (Output): x = 760; y = 85, 155
+  -->
+
+  <!-- SYNAPTIC CONNECTIONS -->
+  <g stroke-width="0.8" opacity="0.25">
+    <!-- L0 to L1 Lines -->
+    <line x1="140" y1="70" x2="340" y2="55" stroke="#00E5FF" />
+    <line x1="140" y1="70" x2="340" y2="95" stroke="#00E5FF" />
+    <line x1="140" y1="70" x2="340" y2="145" stroke="#00E5FF" />
+    <line x1="140" y1="70" x2="340" y2="185" stroke="#00E5FF" />
+
+    <line x1="140" y1="120" x2="340" y2="55" stroke="#00E5FF" />
+    <line x1="140" y1="120" x2="340" y2="95" stroke="#00E5FF" />
+    <line x1="140" y1="120" x2="340" y2="145" stroke="#00E5FF" />
+    <line x1="140" y1="120" x2="340" y2="185" stroke="#00E5FF" />
+
+    <line x1="140" y1="170" x2="340" y2="55" stroke="#00E5FF" />
+    <line x1="140" y1="170" x2="340" y2="95" stroke="#00E5FF" />
+    <line x1="140" y1="170" x2="340" y2="145" stroke="#00E5FF" />
+    <line x1="140" y1="170" x2="340" y2="185" stroke="#00E5FF" />
+
+    <!-- L1 to L2 Lines -->
+    <line x1="340" y1="55" x2="560" y2="55" stroke="#8B5CF6" />
+    <line x1="340" y1="55" x2="560" y2="95" stroke="#8B5CF6" />
+    <line x1="340" y1="55" x2="560" y2="145" stroke="#8B5CF6" />
+    <line x1="340" y1="55" x2="560" y2="185" stroke="#8B5CF6" />
+
+    <line x1="340" y1="95" x2="560" y2="55" stroke="#8B5CF6" />
+    <line x1="340" y1="95" x2="560" y2="95" stroke="#8B5CF6" />
+    <line x1="340" y1="95" x2="560" y2="145" stroke="#8B5CF6" />
+    <line x1="340" y1="95" x2="560" y2="185" stroke="#8B5CF6" />
+
+    <line x1="340" y1="145" x2="560" y2="55" stroke="#8B5CF6" />
+    <line x1="340" y1="145" x2="560" y2="95" stroke="#8B5CF6" />
+    <line x1="340" y1="145" x2="560" y2="145" stroke="#8B5CF6" />
+    <line x1="340" y1="145" x2="560" y2="185" stroke="#8B5CF6" />
+
+    <line x1="340" y1="185" x2="560" y2="55" stroke="#8B5CF6" />
+    <line x1="340" y1="185" x2="560" y2="95" stroke="#8B5CF6" />
+    <line x1="340" y1="185" x2="560" y2="145" stroke="#8B5CF6" />
+    <line x1="340" y1="185" x2="560" y2="185" stroke="#8B5CF6" />
+
+    <!-- L2 to L3 Lines -->
+    <line x1="560" y1="55" x2="760" y2="85" stroke="#00E5FF" />
+    <line x1="560" y1="55" x2="760" y2="155" stroke="#00E5FF" />
+    <line x1="560" y1="95" x2="760" y2="85" stroke="#00E5FF" />
+    <line x1="560" y1="95" x2="760" y2="155" stroke="#00E5FF" />
+    <line x1="560" y1="145" x2="760" y2="85" stroke="#00E5FF" />
+    <line x1="560" y1="145" x2="760" y2="155" stroke="#00E5FF" />
+    <line x1="560" y1="185" x2="760" y2="85" stroke="#00E5FF" />
+    <line x1="560" y1="185" x2="760" y2="155" stroke="#00E5FF" />
+  </g>
+
+  <!-- ACTIVE ANIMATED TRANSMISSION PULSES -->
+  <g stroke-width="2" stroke-linecap="round">
+    <line x1="140" y1="70" x2="340" y2="95" stroke="url(#synapse-cyan)" class="signal-fast" />
+    <line x1="140" y1="120" x2="340" y2="145" stroke="url(#synapse-cyan)" class="signal-slow" />
+    <line x1="340" y1="95" x2="560" y2="145" stroke="url(#synapse-violet)" class="signal-fast" />
+    <line x1="340" y1="145" x2="560" y2="95" stroke="url(#synapse-violet)" class="signal-slow" />
+    <line x1="560" y1="95" x2="760" y2="85" stroke="url(#synapse-cyan)" class="signal-fast" />
+    <line x1="560" y1="145" x2="760" y2="155" stroke="url(#synapse-cyan)" class="signal-slow" />
+  </g>
+
+  <!-- LAYER LABELS AT BOTTOM -->
+  <g fill="#64748B" class="hud-label" text-anchor="middle" font-size="9">
+    <text x="140" y="215">INPUT (SENSORS/DATA)</text>
+    <text x="340" y="215">FEATURE EXTRACTION</text>
+    <text x="560" y="215">NEURAL PROCESSING</text>
+    <text x="760" y="215">INFERENCE (DECISION)</text>
+  </g>
+
+  <!-- LAYER NODES -->
+  <!-- Layer 0 (Input) -->
+  <g>
+    <circle cx="140" cy="70" r="6" fill="#00E5FF" class="node-glow-c" filter="url(#node-glow)" />
+    <circle cx="140" cy="120" r="6" fill="#00E5FF" class="node-glow-c" filter="url(#node-glow)" />
+    <circle cx="140" cy="170" r="6" fill="#00E5FF" class="node-glow-c" filter="url(#node-glow)" />
+  </g>
+
+  <!-- Layer 1 (Hidden 1) -->
+  <g>
+    <circle cx="340" cy="55" r="5" fill="#8B5CF6" class="node-glow-v" filter="url(#node-glow)" />
+    <circle cx="340" cy="95" r="6" fill="#00E5FF" class="node-glow-c" filter="url(#node-glow)" />
+    <circle cx="340" cy="145" r="5" fill="#8B5CF6" class="node-glow-v" filter="url(#node-glow)" />
+    <circle cx="340" cy="185" r="5" fill="#8B5CF6" class="node-glow-v" filter="url(#node-glow)" />
+  </g>
+
+  <!-- Layer 2 (Hidden 2) -->
+  <g>
+    <circle cx="560" cy="55" r="5" fill="#8B5CF6" class="node-glow-v" filter="url(#node-glow)" />
+    <circle cx="560" cy="95" r="6" fill="#00E5FF" class="node-glow-c" filter="url(#node-glow)" />
+    <circle cx="560" cy="145" r="6" fill="#00E5FF" class="node-glow-c" filter="url(#node-glow)" />
+    <circle cx="560" cy="185" r="5" fill="#8B5CF6" class="node-glow-v" filter="url(#node-glow)" />
+  </g>
+
+  <!-- Layer 3 (Output) -->
+  <g>
+    <circle cx="760" cy="85" r="7" fill="#00E5FF" class="node-glow-c" filter="url(#node-glow)" />
+    <circle cx="760" cy="155" r="7" fill="#8B5CF6" class="node-glow-v" filter="url(#node-glow)" />
+  </g>
+</svg>

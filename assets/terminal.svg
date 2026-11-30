@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="term-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="60%" stop-color="#090E1F" />
+      <stop offset="100%" stop-color="#060913" />
+    </linearGradient>
+
+    <!-- Border Gradient -->
+    <linearGradient id="term-border" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.2" />
+    </linearGradient>
+
+    <filter id="term-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <style>
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      .cursor {
+        animation: blink 1s infinite;
+      }
+      .mono-code {
+        font-family: 'SF Mono', 'Fira Code', 'Roboto Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .mono-header {
+        font-family: 'SF Mono', 'Fira Code', 'Roboto Mono', Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+      }
+    </style>
+  </defs>
+
+  <!-- Terminal Window Body -->
+  <rect x="2" y="2" width="896" height="316" rx="12" fill="url(#term-bg)" stroke="url(#term-border)" stroke-width="1.5" />
+
+  <!-- Terminal Title Bar -->
+  <path d="M 2 14 C 2 7.37 7.37 2 14 2 L 886 2 C 892.63 2 898 7.37 898 14 L 898 38 L 2 38 Z" fill="#0C1226" />
+  <line x1="2" y1="38" x2="898" y2="38" stroke="#00E5FF" stroke-opacity="0.2" stroke-width="1" />
+
+  <!-- Window Control Dots -->
+  <circle cx="24" cy="20" r="5.5" fill="#EF4444" opacity="0.85" />
+  <circle cx="42" cy="20" r="5.5" fill="#F59E0B" opacity="0.85" />
+  <circle cx="60" cy="20" r="5.5" fill="#10B981" opacity="0.85" />
+
+  <!-- Title Text -->
+  <text x="450" y="24" fill="#94A3B8" class="mono-header" text-anchor="middle" font-weight="500">
+    akash@neural-arch: ~ (zsh) — 80x24
+  </text>
+
+  <!-- Telemetry Badge (Right) -->
+  <rect x="760" y="11" width="118" height="18" rx="4" fill="#00E5FF" fill-opacity="0.08" stroke="#00E5FF" stroke-opacity="0.3" stroke-width="0.8" />
+  <text x="819" y="23" fill="#00E5FF" class="mono-header" font-size="9" text-anchor="middle">STATUS: ACTIVE</text>
+
+  <!-- Terminal Content Lines -->
+  <!-- Command 1: whoami -->
+  <g transform="translate(32, 68)" class="mono-code">
+    <text x="0" y="0">
+      <tspan fill="#00E5FF" font-weight="700">akash@neural-arch</tspan><tspan fill="#64748B">:</tspan><tspan fill="#8B5CF6">~</tspan><tspan fill="#64748B">$ </tspan><tspan fill="#F8FAFC">whoami</tspan>
+    </text>
+    <text x="18" y="22" fill="#E2E8F0">
+      <tspan fill="#00E5FF">❯</tspan> Akash Yadav <tspan fill="#64748B">//</tspan> Full Stack Developer &amp; AI Engineer <tspan fill="#8B5CF6">[CSE - AIML @ LPU]</tspan>
+    </text>
+  </g>
+
+  <!-- Command 2: current_focus -->
+  <g transform="translate(32, 126)" class="mono-code">
+    <text x="0" y="0">
+      <tspan fill="#00E5FF" font-weight="700">akash@neural-arch</tspan><tspan fill="#64748B">:</tspan><tspan fill="#8B5CF6">~</tspan><tspan fill="#64748B">$ </tspan><tspan fill="#F8FAFC">cat /etc/mission.conf</tspan>
+    </text>
+    <text x="18" y="22" fill="#E2E8F0">
+      <tspan fill="#00E5FF">❯</tspan> Building intelligent software, edge IoT architectures, &amp; resilient web applications.
+    </text>
+  </g>
+
+  <!-- Command 3: philosophy -->
+  <g transform="translate(32, 184)" class="mono-code">
+    <text x="0" y="0">
+      <tspan fill="#00E5FF" font-weight="700">akash@neural-arch</tspan><tspan fill="#64748B">:</tspan><tspan fill="#8B5CF6">~</tspan><tspan fill="#64748B">$ </tspan><tspan fill="#F8FAFC">echo $PHILOSOPHY</tspan>
+    </text>
+    <text x="18" y="22" fill="#38BDF8">
+      <tspan fill="#00E5FF">❯</tspan> "Learn deeply. Build boldly. Experiment continuously. Improve obsessively."
+    </text>
+  </g>
+
+  <!-- Command 4: live prompt with cursor -->
+  <g transform="translate(32, 242)" class="mono-code">
+    <text x="0" y="0">
+      <tspan fill="#00E5FF" font-weight="700">akash@neural-arch</tspan><tspan fill="#64748B">:</tspan><tspan fill="#8B5CF6">~</tspan><tspan fill="#64748B">$ </tspan><tspan fill="#F8FAFC">git push origin main --force-creativity</tspan>
+    </text>
+    <text x="18" y="22" fill="#10B981">
+      <tspan fill="#10B981">✔</tspan> Syncing neural nodes... 18+ repos active, 0 vulnerabilities detected.
+    </text>
+    <!-- Prompt with blinking cursor -->
+    <text x="0" y="44">
+      <tspan fill="#00E5FF" font-weight="700">akash@neural-arch</tspan><tspan fill="#64748B">:</tspan><tspan fill="#8B5CF6">~</tspan><tspan fill="#64748B">$ </tspan><tspan fill="#00E5FF" class="cursor">█</tspan>
+    </text>
+  </g>
+</svg>

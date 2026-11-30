@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 180" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="snk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050813" />
+      <stop offset="100%" stop-color="#070C1A" />
+    </linearGradient>
+
+    <filter id="snk-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <style>
+      @keyframes slither {
+        0% { transform: translate(60px, 45px); }
+        25% { transform: translate(320px, 45px); }
+        50% { transform: translate(320px, 95px); }
+        75% { transform: translate(620px, 95px); }
+        100% { transform: translate(820px, 45px); }
+      }
+      .snake-head {
+        animation: slither 8s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+        filter: url(#snk-glow);
+      }
+      .hud-snk {
+        font-family: 'SF Mono', 'Fira Code', 'Roboto Mono', Menlo, Consolas, monospace;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+      }
+    </style>
+  </defs>
+
+  <rect width="880" height="180" rx="12" fill="url(#snk-bg)" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.2" />
+
+  <!-- Grid Header -->
+  <g transform="translate(30, 24)">
+    <text x="0" y="0" fill="#00E5FF" class="hud-snk" font-weight="700">&lt; CONTRIBUTIONS // SNAKE ENGINE &gt;</text>
+    <text x="820" y="0" fill="#8B5CF6" class="hud-snk" text-anchor="end">PLATANE/SNK // SPEED: NOMINAL</text>
+  </g>
+
+  <!-- 52 columns x 7 rows Contribution Grid -->
+  <g transform="translate(30, 42)">
+    <!-- Procedural pattern of contribution squares across the grid -->
+    <g fill="#161B22">
+      <!-- Week Columns generated with variations in cyan and violet -->
+      <!-- Low activity dots -->
+      <rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" />
+      <rect x="0" y="14" width="10" height="10" rx="2" fill="#004866" />
+      <rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" />
+      <rect x="0" y="42" width="10" height="10" rx="2" fill="#007399" />
+      <rect x="0" y="56" width="10" height="10" rx="2" fill="#0E1626" />
+      <rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" />
+      <rect x="0" y="84" width="10" height="10" rx="2" fill="#0E1626" />
+
+      <!-- Columns repetition across the year -->
+      <g transform="translate(20, 0)">
+        <rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" />
+        <rect x="0" y="14" width="10" height="10" rx="2" fill="#0E1626" />
+        <rect x="0" y="28" width="10" height="10" rx="2" fill="#00B4D8" />
+        <rect x="0" y="42" width="10" height="10" rx="2" fill="#0E1626" />
+        <rect x="0" y="56" width="10" height="10" rx="2" fill="#00E5FF" />
+        <rect x="0" y="70" width="10" height="10" rx="2" fill="#8B5CF6" />
+        <rect x="0" y="84" width="10" height="10" rx="2" fill="#0E1626" />
+      </g>
+
+      <g transform="translate(40, 0)">
+        <rect x="0" y="0" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#00E5FF" />
+        <rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#004866" />
+        <rect x="0" y="56" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00B4D8" />
+        <rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" />
+      </g>
+
+      <g transform="translate(60, 0)">
+        <rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#007399" />
+        <rect x="0" y="28" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#8B5CF6" />
+        <rect x="0" y="56" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#0E1626" />
+        <rect x="0" y="84" width="10" height="10" rx="2" fill="#004866" />
+      </g>
+
+      <!-- Repeat with varied patterns across 50 cols -->
+      <g transform="translate(100, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#0E1626" /></g>
+      <g transform="translate(140, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+      <g transform="translate(180, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#0E1626" /></g>
+      <g transform="translate(220, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+      <g transform="translate(260, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#8B5CF6" /></g>
+      <g transform="translate(300, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+      <g transform="translate(340, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#8B5CF6" /></g>
+      <g transform="translate(380, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+      <g transform="translate(420, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#0E1626" /></g>
+      <g transform="translate(460, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+      <g transform="translate(500, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#8B5CF6" /></g>
+      <g transform="translate(540, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+      <g transform="translate(580, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#8B5CF6" /></g>
+      <g transform="translate(620, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+      <g transform="translate(660, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#0E1626" /></g>
+      <g transform="translate(700, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+      <g transform="translate(740, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#8B5CF6" /></g>
+      <g transform="translate(780, 0)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#0E1626" /><rect x="0" y="14" width="10" height="10" rx="2" fill="#007399" /><rect x="0" y="28" width="10" height="10" rx="2" fill="#00E5FF" /><rect x="0" y="42" width="10" height="10" rx="2" fill="#8B5CF6" /><rect x="0" y="56" width="10" height="10" rx="2" fill="#00B4D8" /><rect x="0" y="70" width="10" height="10" rx="2" fill="#004866" /><rect x="0" y="84" width="10" height="10" rx="2" fill="#00E5FF" /></g>
+    </g>
+
+    <!-- Animated Snake Body & Head -->
+    <g class="snake-head">
+      <rect x="0" y="0" width="10" height="10" rx="2" fill="#00E5FF" />
+      <!-- Snake Eyes -->
+      <circle cx="3" cy="3" r="1" fill="#070A13" />
+      <circle cx="7" cy="3" r="1" fill="#070A13" />
+      <!-- Trailing Segments -->
+      <rect x="-14" y="0" width="10" height="10" rx="2" fill="#00B4D8" opacity="0.85" />
+      <rect x="-28" y="0" width="10" height="10" rx="2" fill="#8B5CF6" opacity="0.7" />
+      <rect x="-42" y="0" width="10" height="10" rx="2" fill="#6D28D9" opacity="0.5" />
+    </g>
+  </g>
+
+  <!-- Legend at bottom -->
+  <g transform="translate(30, 155)">
+    <text x="0" y="9" fill="#64748B" class="hud-snk">AUTOMATED DAILY VIA GITHUB ACTIONS (PLATANE/SNK)</text>
+  </g>
+  <g transform="translate(730, 155)" class="hud-snk" fill="#64748B">
+    <text x="-15" y="9">LESS</text>
+    <rect x="20" y="0" width="10" height="10" rx="2" fill="#0E1626" />
+    <rect x="34" y="0" width="10" height="10" rx="2" fill="#004866" />
+    <rect x="48" y="0" width="10" height="10" rx="2" fill="#007399" />
+    <rect x="62" y="0" width="10" height="10" rx="2" fill="#00E5FF" />
+    <rect x="76" y="0" width="10" height="10" rx="2" fill="#8B5CF6" />
+    <text x="96" y="9">MORE</text>
+  </g>
+</svg>
