@@ -1,198 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%" fill="none">
   <defs>
-    <!-- Absolute Black & Obsidian Surface Gradients -->
-    <linearGradient id="obsidian-base" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050505" />
-      <stop offset="55%" stop-color="#0A0A0A" />
-      <stop offset="100%" stop-color="#050505" />
+    <linearGradient id="bm-hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080808" />
+      <stop offset="50%" stop-color="#030303" />
+      <stop offset="100%" stop-color="#080808" />
     </linearGradient>
-
-    <!-- Machined Titanium / Platinum Bevel Stroke -->
-    <linearGradient id="titanium-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#BFC1C3" stop-opacity="0.45" />
-      <stop offset="35%" stop-color="#777B80" stop-opacity="0.15" />
-      <stop offset="65%" stop-color="#C6A56B" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#777B80" stop-opacity="0.1" />
+    <linearGradient id="bm-metal-text" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EEEEEE" />
+      <stop offset="65%" stop-color="#D4D4D4" />
+      <stop offset="100%" stop-color="#8A8A8A" />
     </linearGradient>
-
-    <!-- Platinum White to Titanium Metallic Text Fill -->
-    <linearGradient id="platinum-metal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F4F4F4" />
-      <stop offset="65%" stop-color="#E2E3E5" />
-      <stop offset="100%" stop-color="#9A9D9F" />
+    <linearGradient id="bm-champagne" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B99A63" stop-opacity="0" />
+      <stop offset="25%" stop-color="#B99A63" stop-opacity="0.85" />
+      <stop offset="75%" stop-color="#B99A63" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#B99A63" stop-opacity="0" />
     </linearGradient>
-
-    <!-- Restrained Champagne Gold Accent -->
-    <linearGradient id="champagne-rule" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#806C4B" stop-opacity="0" />
-      <stop offset="20%" stop-color="#C6A56B" stop-opacity="0.85" />
-      <stop offset="80%" stop-color="#C6A56B" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#806C4B" stop-opacity="0" />
+    <linearGradient id="bm-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EEEEEE" stop-opacity="0" />
+      <stop offset="50%" stop-color="#B99A63" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#EEEEEE" stop-opacity="0" />
     </linearGradient>
-
-    <!-- Specular Sheen Sweep -->
-    <linearGradient id="sheen-beam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F4F4F4" stop-opacity="0" />
-      <stop offset="45%" stop-color="#F4F4F4" stop-opacity="0.04" />
-      <stop offset="50%" stop-color="#C6A56B" stop-opacity="0.09" />
-      <stop offset="55%" stop-color="#F4F4F4" stop-opacity="0.04" />
-      <stop offset="100%" stop-color="#F4F4F4" stop-opacity="0" />
-    </linearGradient>
-
-    <!-- Subtle Ambient Architectural Radial Light -->
-    <radialGradient id="top-reflection" cx="50%" cy="0%" r="70%">
-      <stop offset="0%" stop-color="#BFC1C3" stop-opacity="0.09" />
-      <stop offset="60%" stop-color="#151515" stop-opacity="0.02" />
-      <stop offset="100%" stop-color="#050505" stop-opacity="0" />
-    </radialGradient>
-
-    <!-- Precision Swiss Grid -->
-    <pattern id="arch-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#BFC1C3" stroke-opacity="0.035" stroke-width="0.75" />
+    <pattern id="bm-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#B9B9B9" stroke-opacity="0.03" stroke-width="0.75" />
     </pattern>
-
-    <clipPath id="chamfer-clip">
-      <polygon points="36,16 1164,16 1184,36 1184,384 1164,404 36,404 16,384 16,36" />
+    <clipPath id="bm-hero-clip">
+      <polygon points="34,14 1166,14 1186,34 1186,366 1166,386 34,386 14,366 14,34" />
     </clipPath>
-
     <style>
-      @keyframes sheen-pass {
-        0% { transform: translateX(-1100px) skewX(-22deg); }
+      @keyframes bm-sweep {
+        0% { transform: translateX(-900px) skewX(-22deg); }
         45%, 100% { transform: translateX(1300px) skewX(-22deg); }
       }
-      @keyframes line-draw {
-        0% { stroke-dashoffset: 1200; opacity: 0.2; }
-        100% { stroke-dashoffset: 0; opacity: 1; }
-      }
-      @keyframes letter-rise {
+      @keyframes bm-rise {
         0% { opacity: 0; transform: translateY(14px); }
         100% { opacity: 1; transform: translateY(0); }
       }
-      @keyframes fade-in {
+      @keyframes bm-fade {
         0% { opacity: 0; }
         100% { opacity: 1; }
       }
-      @keyframes status-breathe {
-        0%, 100% { opacity: 0.45; }
-        50% { opacity: 1; }
-      }
-
-      .sheen {
-        animation: sheen-pass 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-      }
-      .frame-trace {
-        stroke-dasharray: 1200;
-        animation: line-draw 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-      .hero-letter {
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+      .bm-beam { animation: bm-sweep 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .bm-letter {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
         font-weight: 800;
-        font-size: 98px;
-        letter-spacing: 0.16em;
+        font-size: 102px;
         opacity: 0;
-        animation: letter-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: bm-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
-      .l1 { animation-delay: 0.25s; }
-      .l2 { animation-delay: 0.37s; }
-      .l3 { animation-delay: 0.49s; }
-      .l4 { animation-delay: 0.61s; }
-      .l5 { animation-delay: 0.73s; }
-
-      .surname {
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+      .b1 { animation-delay: 0.2s; }
+      .b2 { animation-delay: 0.32s; }
+      .b3 { animation-delay: 0.44s; }
+      .b4 { animation-delay: 0.56s; }
+      .b5 { animation-delay: 0.68s; }
+      .bm-sub {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
         font-weight: 300;
-        font-size: 26px;
-        letter-spacing: 0.68em;
+        font-size: 24px;
+        letter-spacing: 0.7em;
         opacity: 0;
-        animation: fade-in 1s ease-out 0.95s forwards;
+        animation: bm-fade 0.9s ease-out 0.9s forwards;
       }
-      .role-title {
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
-        font-weight: 500;
-        font-size: 13px;
-        letter-spacing: 0.34em;
+      .bm-role {
+        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.28em;
         opacity: 0;
-        animation: fade-in 1s ease-out 1.2s forwards;
+        animation: bm-fade 0.9s ease-out 1.1s forwards;
       }
-      .mono-meta {
-        font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
-        font-size: 10.5px;
-        letter-spacing: 0.22em;
-      }
-      .status-dot {
-        animation: status-breathe 3s ease-in-out infinite;
+      .bm-meta {
+        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: 10px;
+        letter-spacing: 0.24em;
       }
     </style>
   </defs>
 
-  <!-- Absolute Black Foundation -->
-  <rect width="1200" height="420" fill="#050505" />
+  <rect width="1200" height="400" fill="#030303" />
+  <rect width="1200" height="400" fill="url(#bm-grid)" />
 
-  <!-- Architectural Grid -->
-  <rect width="1200" height="420" fill="url(#arch-grid)" />
-
-  <!-- Machined Obsidian Inner Monolith with Chamfered Corners -->
-  <g clip-path="url(#chamfer-clip)">
-    <polygon points="36,16 1164,16 1184,36 1184,384 1164,404 36,404 16,384 16,36" fill="url(#obsidian-base)" />
-    <ellipse cx="600" cy="10" rx="520" ry="180" fill="url(#top-reflection)" />
-
-    <!-- Traveling Metallic Light Reflection -->
-    <rect x="0" y="0" width="380" height="420" fill="url(#sheen-beam)" class="sheen" />
+  <g clip-path="url(#bm-hero-clip)">
+    <polygon points="34,14 1166,14 1186,34 1186,366 1166,386 34,386 14,366 14,34" fill="url(#bm-hero-bg)" />
+    <rect x="0" y="0" width="340" height="400" fill="url(#bm-sheen)" class="bm-beam" />
   </g>
 
-  <!-- Layered Metallic Chamfered Frame -->
-  <polygon points="36,16 1164,16 1184,36 1184,384 1164,404 36,404 16,384 16,36"
-           fill="none" stroke="url(#titanium-stroke)" stroke-width="1.2" class="frame-trace" />
-  <polygon points="44,28 1156,28 1172,44 1172,376 1156,392 44,392 28,376 28,44"
-           fill="none" stroke="#1E1E1E" stroke-width="0.9" />
+  <polygon points="34,14 1166,14 1186,34 1186,366 1166,386 34,386 14,366 14,34" fill="none" stroke="#1E1E1E" stroke-width="1.2" />
+  <path d="M 14 58 L 14 34 L 34 14 L 58 14" stroke="#B99A63" stroke-width="1.4" />
+  <path d="M 1142 386 L 1166 386 L 1186 366 L 1186 342" stroke="#B99A63" stroke-width="1.4" />
 
-  <!-- Corner Precision Chamfer Accents in Champagne Gold -->
-  <path d="M 16 58 L 16 36 L 36 16 L 58 16" stroke="#C6A56B" stroke-width="1.4" stroke-opacity="0.7" />
-  <path d="M 1142 16 L 1164 16 L 1184 36 L 1184 58" stroke="#C6A56B" stroke-width="1.4" stroke-opacity="0.7" />
-  <path d="M 16 362 L 16 384 L 36 404 L 58 404" stroke="#806C4B" stroke-width="1.4" stroke-opacity="0.6" />
-  <path d="M 1142 404 L 1164 404 L 1184 384 L 1184 362" stroke="#806C4B" stroke-width="1.4" stroke-opacity="0.6" />
+  <text x="52" y="54" fill="#6F7175" class="bm-meta">BLACK MATTER // DIGITAL ARCHITECTURE</text>
+  <text x="1148" y="54" fill="#B99A63" class="bm-meta" text-anchor="end">AVAILABLE FOR BUILDING</text>
+  <line x1="52" y1="68" x2="1148" y2="68" stroke="#191919" stroke-width="1" />
 
-  <!-- Top Telemetry Hairline Bar -->
-  <g transform="translate(56, 56)">
-    <text x="0" y="0" fill="#777B80" class="mono-meta">SYS.ID // AKASHYADAV1284</text>
-    <text x="1088" y="0" fill="#777B80" class="mono-meta" text-anchor="end">OBSIDIAN ARCHITECTURE — REV.02</text>
-  </g>
-  <line x1="56" y1="70" x2="1144" y2="70" stroke="#1F1F1F" stroke-width="1" />
+  <g transform="translate(600, 206)" text-anchor="middle">
+    <text x="-216" y="0" fill="url(#bm-metal-text)" class="bm-letter b1">A</text>
+    <text x="-108" y="0" fill="url(#bm-metal-text)" class="bm-letter b2">K</text>
+    <text x="0" y="0" fill="url(#bm-metal-text)" class="bm-letter b3">A</text>
+    <text x="108" y="0" fill="url(#bm-metal-text)" class="bm-letter b4">S</text>
+    <text x="216" y="0" fill="url(#bm-metal-text)" class="bm-letter b5">H</text>
 
-  <!-- Subtle Geometric Depth Plane (Left & Right Architectural Reticles) -->
-  <g opacity="0.22" stroke="#777B80" stroke-width="0.8">
-    <line x1="120" y1="120" x2="120" y2="300" />
-    <line x1="1080" y1="120" x2="1080" y2="300" />
-    <line x1="104" y1="210" x2="136" y2="210" stroke="#C6A56B" />
-    <line x1="1064" y1="210" x2="1096" y2="210" stroke="#C6A56B" />
+    <text x="10" y="42" fill="#B9B9B9" class="bm-sub">YADAV</text>
+    <line x1="-220" y1="64" x2="220" y2="64" stroke="url(#bm-champagne)" stroke-width="1" />
+    <text x="0" y="92" fill="#8C8E92" class="bm-role">FULL STACK DEVELOPER  /  AI-ML ENGINEER  /  SOFTWARE ARCHITECT</text>
   </g>
 
-  <!-- Primary Typography Centerpiece: AKASH -->
-  <g transform="translate(600, 212)" text-anchor="middle">
-    <!-- Character-by-character AKASH Reveal -->
-    <text x="-212" y="0" fill="url(#platinum-metal)" class="hero-letter l1">A</text>
-    <text x="-106" y="0" fill="url(#platinum-metal)" class="hero-letter l2">K</text>
-    <text x="0" y="0" fill="url(#platinum-metal)" class="hero-letter l3">A</text>
-    <text x="106" y="0" fill="url(#platinum-metal)" class="hero-letter l4">S</text>
-    <text x="212" y="0" fill="url(#platinum-metal)" class="hero-letter l5">H</text>
-
-    <!-- YADAV Subtitle -->
-    <text x="8" y="42" fill="#BFC1C3" class="surname">YADAV</text>
-
-    <!-- Champagne Gold Hairline Separator -->
-    <line x1="-240" y1="64" x2="240" y2="64" stroke="url(#champagne-rule)" stroke-width="1" />
-
-    <!-- Role Identity -->
-    <text x="4" y="92" fill="#777B80" class="role-title">
-      FULL STACK DEVELOPER  |  AI/ML ENGINEER  |  SOFTWARE ARCHITECT
-    </text>
-  </g>
-
-  <!-- Bottom Minimal Status Bar -->
-  <line x1="56" y1="354" x2="1144" y2="354" stroke="#1F1F1F" stroke-width="1" />
-  <g transform="translate(56, 378)">
-    <circle cx="5" cy="-4" r="3" fill="#C6A56B" class="status-dot" />
-    <text x="18" y="0" fill="#BFC1C3" class="mono-meta">AVAILABLE FOR BUILDING</text>
-    <text x="1088" y="0" fill="#777B80" class="mono-meta" text-anchor="end">B.TECH CSE (AI &amp; ML) • INDIA</text>
-  </g>
+  <line x1="52" y1="336" x2="1148" y2="336" stroke="#191919" stroke-width="1" />
+  <text x="52" y="362" fill="#6F7175" class="bm-meta">B.TECH CSE (AI &amp; ML) · LOVELY PROFESSIONAL UNIVERSITY</text>
+  <text x="1148" y="362" fill="#B9B9B9" class="bm-meta" text-anchor="end">HARYANA, INDIA</text>
 </svg>

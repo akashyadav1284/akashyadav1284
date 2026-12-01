@@ -7,14 +7,14 @@ import ObsidianSurface from "./ObsidianSurface";
 
 export default function ExperienceAchievements() {
   return (
-    <section id="achievements" className="relative z-10 border-t border-[#161618] py-28 md:py-36">
+    <section id="achievements" className="relative z-10 border-t border-[#191919] py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-14">
-          <p className="font-mono text-[11px] tracking-[0.3em] text-[#C6A56B]">
-            <GlitchText text="05 // CREDENTIALS & HONORS" />
+          <p className="font-mono text-[11px] tracking-[0.3em] text-[#B99A63]">
+            <GlitchText text="05 // VERIFIED HONORS & CREDENTIALS" />
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#F4F4F4] md:text-5xl">
-            Verified Milestones &amp; Technical Leadership
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#EEEEEE] md:text-5xl">
+            Academic &amp; Engineering Milestones
           </h2>
         </div>
 
@@ -31,15 +31,15 @@ export default function ExperienceAchievements() {
                 <div className="flex h-full flex-col justify-between p-7">
                   <div>
                     <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.22em]">
-                      <span className="text-[#777B80]">{item.code}</span>
-                      <span className="text-[#C6A56B]">{item.date}</span>
+                      <span className="text-[#77797D]">{item.code}</span>
+                      <span className="text-[#B99A63]">{item.date}</span>
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold text-[#F4F4F4]">{item.title}</h3>
-                    <p className="mt-1 font-mono text-[11px] text-[#777B80]">{item.issuer}</p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#BFC1C3]/85">{item.detail}</p>
+                    <h3 className="mt-4 text-lg font-semibold text-[#EEEEEE]">{item.title}</h3>
+                    <p className="mt-1 font-mono text-[11px] text-[#77797D]">{item.issuer}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-[#B9B9B9]/90">{item.detail}</p>
                   </div>
 
-                  <div className="mt-6 border-t border-[#1D1D1F] pt-4 font-mono text-xs tracking-[0.18em] text-[#C6A56B]">
+                  <div className="mt-6 border-t border-[#191919] pt-4 font-mono text-xs tracking-[0.18em] text-[#B99A63]">
                     {item.metric}
                   </div>
                 </div>

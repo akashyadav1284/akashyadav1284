@@ -1,58 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="100%" height="150" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" width="100%" height="130" fill="none">
   <defs>
-    <linearGradient id="f-obs" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050505" />
-      <stop offset="50%" stop-color="#0A0A0A" />
-      <stop offset="100%" stop-color="#050505" />
+    <linearGradient id="bm-f-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080808" />
+      <stop offset="100%" stop-color="#030303" />
     </linearGradient>
-    <linearGradient id="f-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F4F4F4" stop-opacity="0" />
-      <stop offset="50%" stop-color="#C6A56B" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#F4F4F4" stop-opacity="0" />
-    </linearGradient>
-    <linearGradient id="f-gold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#777B80" stop-opacity="0" />
-      <stop offset="50%" stop-color="#C6A56B" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#777B80" stop-opacity="0" />
+    <linearGradient id="bm-f-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#191919" stop-opacity="0" />
+      <stop offset="50%" stop-color="#B99A63" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#191919" stop-opacity="0" />
     </linearGradient>
     <style>
-      @keyframes f-sweep {
-        0% { transform: translateX(-900px) skewX(-20deg); }
-        50%, 100% { transform: translateX(1300px) skewX(-20deg); }
-      }
-      .f-beam { animation: f-sweep 8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .f-title {
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-        font-weight: 700;
-        font-size: 18px;
-        letter-spacing: 0.42em;
-        fill: #F4F4F4;
-      }
-      .f-sub {
-        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 10px;
-        letter-spacing: 0.24em;
-        fill: #777B80;
-      }
+      .f-t { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.44em; fill: #EEEEEE; }
+      .f-s { font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 9.5px; letter-spacing: 0.24em; fill: #77797D; }
     </style>
-    <clipPath id="f-clip">
-      <polygon points="24,8 1176,8 1192,24 1192,126 1176,142 24,142 8,126 8,24" />
-    </clipPath>
   </defs>
-
-  <rect width="1200" height="150" fill="#050505" />
-  <g clip-path="url(#f-clip)">
-    <polygon points="24,8 1176,8 1192,24 1192,126 1176,142 24,142 8,126 8,24" fill="url(#f-obs)" />
-    <rect x="0" y="0" width="320" height="150" fill="url(#f-sheen)" class="f-beam" />
-  </g>
-  <polygon points="24,8 1176,8 1192,24 1192,126 1176,142 24,142 8,126 8,24" fill="none" stroke="#222222" stroke-width="1" />
-  <line x1="200" y1="8" x2="1000" y2="8" stroke="url(#f-gold)" stroke-width="1.2" />
-
-  <g transform="translate(600, 68)" text-anchor="middle">
-    <text x="0" y="0" class="f-title">AKASH YADAV</text>
-    <text x="0" y="28" class="f-sub">OBSIDIAN ARCHITECTURE  •  ENGINEERED FOR DEPTH &amp; PRECISION</text>
-  </g>
-
-  <text x="38" y="122" class="f-sub" fill="#C6A56B">STATUS: ACTIVE</text>
-  <text x="1162" y="122" class="f-sub" text-anchor="end">GITHUB.COM/AKASHYADAV1284</text>
+  <rect width="1200" height="130" fill="#030303" />
+  <polygon points="20,6 1180,6 1194,20 1194,110 1180,124 20,124 6,110 6,20" fill="url(#bm-f-bg)" stroke="#1E1E1E" stroke-width="1" />
+  <line x1="220" y1="6" x2="980" y2="6" stroke="url(#bm-f-gold)" stroke-width="1" />
+  <text x="600" y="60" class="f-t" text-anchor="middle">AKASH YADAV</text>
+  <text x="600" y="84" class="f-s" text-anchor="middle">BLACK MATTER // DIGITAL ARCHITECTURE</text>
 </svg>

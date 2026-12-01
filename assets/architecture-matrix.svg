@@ -1,108 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%" fill="none">
   <defs>
-    <linearGradient id="panel-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#111111" />
-      <stop offset="100%" stop-color="#070707" />
+    <linearGradient id="bm-panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101010" />
+      <stop offset="100%" stop-color="#080808" />
     </linearGradient>
-    <linearGradient id="gold-edge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#C6A56B" stop-opacity="0.75" />
-      <stop offset="100%" stop-color="#777B80" stop-opacity="0.15" />
+    <linearGradient id="bm-edge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B99A63" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#B9B9B9" stop-opacity="0.1" />
     </linearGradient>
     <style>
-      .sys-num {
-        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 10px;
-        letter-spacing: 0.2em;
-        fill: #C6A56B;
-      }
-      .sys-title {
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        fill: #F4F4F4;
-      }
-      .sys-item {
-        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-        font-size: 11.5px;
-        fill: #BFC1C3;
-      }
-      .sys-sub {
-        font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
-        font-size: 11px;
-        fill: #777B80;
-      }
+      .sys-num { font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 10px; letter-spacing: 0.2em; fill: #B99A63; }
+      .sys-title { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.14em; fill: #EEEEEE; }
+      .sys-item { font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 11.5px; fill: #B9B9B9; }
+      .sys-sub { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 11px; fill: #77797D; }
     </style>
   </defs>
 
-  <rect width="1200" height="440" fill="#050505" />
+  <rect width="1200" height="420" fill="#030303" />
+  <text x="16" y="24" class="sys-num">02 // TECHNICAL ARCHITECTURE — FIVE INDEPENDENT SYSTEMS</text>
+  <line x1="16" y1="36" x2="1184" y2="36" stroke="#191919" stroke-width="1" />
 
-  <!-- Top Section Label -->
-  <text x="16" y="24" class="sys-num">SYSTEM ARCHITECTURE // INDEPENDENT TECHNICAL MODULES</text>
-  <line x1="16" y1="36" x2="1184" y2="36" stroke="#1E1E1E" stroke-width="1" />
-
-  <!-- Row 1: 3 Chamfered Architectural Modules -->
-  <!-- Module 01: CORE ENGINEERING -->
-  <g transform="translate(16, 54)">
-    <polygon points="14,0 362,0 376,14 376,166 362,180 14,180 0,166 0,14" fill="url(#panel-bg)" stroke="#262626" stroke-width="1.2" />
-    <line x1="20" y1="1" x2="180" y2="1" stroke="url(#gold-edge)" stroke-width="1.5" />
+  <g transform="translate(16, 52)">
+    <polygon points="14,0 362,0 376,14 376,162 362,176 14,176 0,162 0,14" fill="url(#bm-panel)" stroke="#242424" stroke-width="1" />
+    <line x1="18" y1="1" x2="170" y2="1" stroke="url(#bm-edge)" stroke-width="1.4" />
     <text x="24" y="30" class="sys-num">01 / CORE ENGINEERING</text>
     <text x="24" y="54" class="sys-title">ALGORITHMIC FOUNDATION</text>
-    <line x1="24" y1="68" x2="352" y2="68" stroke="#1E1E1E" stroke-width="1" />
-    <text x="24" y="94" class="sys-item">▪ C++ / Modern C</text>
-    <text x="24" y="116" class="sys-item">▪ Data Structures &amp; Algorithms</text>
-    <text x="24" y="138" class="sys-item">▪ Object-Oriented Architecture</text>
-    <text x="24" y="160" class="sys-item">▪ Competitive Problem Solving</text>
+    <line x1="24" y1="68" x2="352" y2="68" stroke="#191919" stroke-width="1" />
+    <text x="24" y="92" class="sys-item">C++ / Modern C</text>
+    <text x="24" y="114" class="sys-item">Data Structures &amp; Algorithms</text>
+    <text x="24" y="136" class="sys-item">Object-Oriented Architecture</text>
+    <text x="24" y="158" class="sys-item">Competitive Problem Solving</text>
   </g>
 
-  <!-- Module 02: FULL STACK ARCHITECTURE -->
-  <g transform="translate(412, 54)">
-    <polygon points="14,0 362,0 376,14 376,166 362,180 14,180 0,166 0,14" fill="url(#panel-bg)" stroke="#262626" stroke-width="1.2" />
-    <line x1="20" y1="1" x2="180" y2="1" stroke="url(#gold-edge)" stroke-width="1.5" />
-    <text x="24" y="30" class="sys-num">02 / FULL STACK SYSTEMS</text>
-    <text x="24" y="54" class="sys-title">WEB &amp; API ENGINEERING</text>
-    <line x1="24" y1="68" x2="352" y2="68" stroke="#1E1E1E" stroke-width="1" />
-    <text x="24" y="94" class="sys-item">▪ TypeScript  •  JavaScript</text>
-    <text x="24" y="116" class="sys-item">▪ React  •  Next.js  •  Tailwind</text>
-    <text x="24" y="138" class="sys-item">▪ Node.js  •  Express  •  FastAPI</text>
-    <text x="24" y="160" class="sys-item">▪ MongoDB  •  MySQL  •  REST APIs</text>
+  <g transform="translate(412, 52)">
+    <polygon points="14,0 362,0 376,14 376,162 362,176 14,176 0,162 0,14" fill="url(#bm-panel)" stroke="#242424" stroke-width="1" />
+    <line x1="18" y1="1" x2="170" y2="1" stroke="url(#bm-edge)" stroke-width="1.4" />
+    <text x="24" y="30" class="sys-num">02 / FULL STACK DEVELOPMENT</text>
+    <text x="24" y="54" class="sys-title">WEB &amp; API SYSTEMS</text>
+    <line x1="24" y1="68" x2="352" y2="68" stroke="#191919" stroke-width="1" />
+    <text x="24" y="92" class="sys-item">TypeScript · JavaScript</text>
+    <text x="24" y="114" class="sys-item">React · Next.js · Tailwind CSS</text>
+    <text x="24" y="136" class="sys-item">Node.js · Express · FastAPI</text>
+    <text x="24" y="158" class="sys-item">MongoDB · MySQL · REST APIs</text>
   </g>
 
-  <!-- Module 03: ARTIFICIAL INTELLIGENCE -->
-  <g transform="translate(808, 54)">
-    <polygon points="14,0 362,0 376,14 376,166 362,180 14,180 0,166 0,14" fill="url(#panel-bg)" stroke="#262626" stroke-width="1.2" />
-    <line x1="20" y1="1" x2="180" y2="1" stroke="url(#gold-edge)" stroke-width="1.5" />
+  <g transform="translate(808, 52)">
+    <polygon points="14,0 362,0 376,14 376,162 362,176 14,176 0,162 0,14" fill="url(#bm-panel)" stroke="#242424" stroke-width="1" />
+    <line x1="18" y1="1" x2="170" y2="1" stroke="url(#bm-edge)" stroke-width="1.4" />
     <text x="24" y="30" class="sys-num">03 / ARTIFICIAL INTELLIGENCE</text>
     <text x="24" y="54" class="sys-title">MACHINE INTELLIGENCE</text>
-    <line x1="24" y1="68" x2="352" y2="68" stroke="#1E1E1E" stroke-width="1" />
-    <text x="24" y="94" class="sys-item">▪ Python  •  Scikit-learn</text>
-    <text x="24" y="116" class="sys-item">▪ TensorFlow  •  PyTorch</text>
-    <text x="24" y="138" class="sys-item">▪ LLM Integration  •  RAG Systems</text>
-    <text x="24" y="160" class="sys-item">▪ AI Agents  •  Computer Vision</text>
+    <line x1="24" y1="68" x2="352" y2="68" stroke="#191919" stroke-width="1" />
+    <text x="24" y="92" class="sys-item">Python · Scikit-learn</text>
+    <text x="24" y="114" class="sys-item">TensorFlow · PyTorch</text>
+    <text x="24" y="136" class="sys-item">LLM Integration · RAG</text>
+    <text x="24" y="158" class="sys-item">Anomaly &amp; Drift Modeling</text>
   </g>
 
-  <!-- Row 2: 2 Wide Chamfered Architectural Modules -->
-  <!-- Module 04: CLOUD & INFRASTRUCTURE -->
-  <g transform="translate(16, 252)">
-    <polygon points="14,0 560,0 574,14 574,158 560,172 14,172 0,158 0,14" fill="url(#panel-bg)" stroke="#262626" stroke-width="1.2" />
-    <line x1="20" y1="1" x2="220" y2="1" stroke="url(#gold-edge)" stroke-width="1.5" />
+  <g transform="translate(16, 244)">
+    <polygon points="14,0 560,0 574,14 574,148 560,162 14,162 0,148 0,14" fill="url(#bm-panel)" stroke="#242424" stroke-width="1" />
+    <line x1="18" y1="1" x2="210" y2="1" stroke="url(#bm-edge)" stroke-width="1.4" />
     <text x="24" y="30" class="sys-num">04 / CLOUD &amp; INFRASTRUCTURE</text>
     <text x="24" y="54" class="sys-title">DEPLOYMENT &amp; AUTOMATION</text>
-    <line x1="24" y1="68" x2="550" y2="68" stroke="#1E1E1E" stroke-width="1" />
-    <text x="24" y="96" class="sys-item">▪ Git  •  GitHub Actions (CI/CD)  •  Docker</text>
-    <text x="24" y="120" class="sys-item">▪ Vercel  •  Render  •  Firebase  •  MongoDB Atlas</text>
-    <text x="24" y="146" class="sys-sub">Containerized production builds, automated testing pipelines &amp; cloud hosting</text>
+    <line x1="24" y1="68" x2="550" y2="68" stroke="#191919" stroke-width="1" />
+    <text x="24" y="94" class="sys-item">Git · GitHub Actions (CI/CD) · Docker Multi-Stage</text>
+    <text x="24" y="118" class="sys-item">Vercel · Render · Firebase · MongoDB Atlas</text>
+    <text x="24" y="142" class="sys-sub">Containerized production builds &amp; automated testing pipelines</text>
   </g>
 
-  <!-- Module 05: EDGE COMPUTING & IOT -->
-  <g transform="translate(610, 252)">
-    <polygon points="14,0 560,0 574,14 574,158 560,172 14,172 0,158 0,14" fill="url(#panel-bg)" stroke="#262626" stroke-width="1.2" />
-    <line x1="20" y1="1" x2="220" y2="1" stroke="url(#gold-edge)" stroke-width="1.5" />
+  <g transform="translate(610, 244)">
+    <polygon points="14,0 560,0 574,14 574,148 560,162 14,162 0,148 0,14" fill="url(#bm-panel)" stroke="#242424" stroke-width="1" />
+    <line x1="18" y1="1" x2="210" y2="1" stroke="url(#bm-edge)" stroke-width="1.4" />
     <text x="24" y="30" class="sys-num">05 / EDGE COMPUTING &amp; IOT</text>
     <text x="24" y="54" class="sys-title">HARDWARE &amp; TELEMETRY</text>
-    <line x1="24" y1="68" x2="550" y2="68" stroke="#1E1E1E" stroke-width="1" />
-    <text x="24" y="96" class="sys-item">▪ ESP32 Firmware  •  Arduino  •  Sensor Integration</text>
-    <text x="24" y="120" class="sys-item">▪ Real-Time Anomaly Detection  •  WebSocket Streams</text>
-    <text x="24" y="146" class="sys-sub">Bridging physical microcontrollers with real-time ML inference backends</text>
+    <line x1="24" y1="68" x2="550" y2="68" stroke="#191919" stroke-width="1" />
+    <text x="24" y="94" class="sys-item">ESP32 Firmware · Arduino · Sensor Integration</text>
+    <text x="24" y="118" class="sys-item">Real-Time Anomaly Detection · WebSocket Streams</text>
+    <text x="24" y="142" class="sys-sub">Bridging physical microcontrollers with real-time ML inference</text>
   </g>
 </svg>

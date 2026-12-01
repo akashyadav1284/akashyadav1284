@@ -2,7 +2,6 @@ name: Generate Contribution Snake
 
 on:
   schedule:
-    # Run every 12 hours
     - cron: "0 */12 * * *"
   workflow_dispatch:
   push:
@@ -24,7 +23,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg?color_snake=%23806C4B&color_dots=%23EBEDF0,%23D4D4D8,%23A1A1AA,%2352525B,%2318181B
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%23C6A56B&color_dots=%23151515,%233F3F46,%23777B80,%23BFC1C3,%23C6A56B
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%23B99A63&color_dots=%23101010,%232B2B2B,%235E5E5E,%23B9B9B9,%23B99A63
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -1,225 +1,352 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import GlitchText from "./GlitchText";
 import ObsidianSurface from "./ObsidianSurface";
 
-interface TelemetryData {
+interface HeatmapDay {
+  date: string;
+  count: number;
+  level: number;
+}
+
+interface LanguageMetric {
+  name: string;
+  count: number;
+  percentage: number;
+}
+
+interface TelemetryPayload {
   available: boolean;
   reason?: string;
+  source?: string;
   username: string;
+  totalContributions?: number;
+  totalCommits?: number | null;
+  pullRequests?: number | null;
+  issues?: number | null;
   publicRepos?: number;
-  followers?: number;
-  totalStars?: number;
-  totalForks?: number;
-  languages?: { name: string; count: number; percentage: number }[];
-  recentRepos?: {
+  totalStars?: number | null;
+  followers?: number | null;
+  currentStreak?: number;
+  longestStreak?: number;
+  activeDays?: number;
+  languages?: LanguageMetric[];
+  heatmap?: HeatmapDay[];
+  recentRepos?: Array<{
     name: string;
-    language: string | null;
+    language: string;
     stars: number;
     pushedAt: string;
     url: string;
-  }[];
+  }>;
   fetchedAt?: string;
 }
 
-function CircularGauge({ label, value, max }: { label: string; value: number; max: number }) {
-  const radius = 34;
-  const circumference = 2 * Math.PI * radius;
-  const ratio = Math.min(1, Math.max(0.08, value / max));
-  const offset = circumference * (1 - ratio);
+function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const start = performance.now();
+    const duration = 900;
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(eased * value));
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
 
   return (
-    <div className="flex items-center gap-5 border border-[#1E1E20] bg-[#070708] p-5 chamfer-sm">
-      <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
-        <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
-          <circle cx="40" cy="40" r={radius} stroke="#1B1B1D" strokeWidth="4" fill="none" />
-          <circle
-            cx="40"
-            cy="40"
-            r={radius}
-            stroke="#C6A56B"
-            strokeWidth="4"
-            strokeDasharray={circumference}
-            strokeDashoffset={offset}
-            strokeLinecap="butt"
-            fill="none"
-          />
-        </svg>
-        <span className="absolute font-mono text-base font-semibold text-[#F4F4F4]">{value}</span>
-      </div>
-      <div>
-        <div className="font-mono text-[10px] tracking-[0.22em] text-[#777B80]">{label}</div>
-        <div className="mt-1 font-mono text-xs text-[#BFC1C3]">VERIFIED LIVE</div>
-      </div>
-    </div>
+    <span>
+      {display}
+      {suffix}
+    </span>
   );
 }
 
+const HEATMAP_PALETTE = [
+  "bg-[#121212]",
+  "bg-[#2B2B2B]",
+  "bg-[#5A5A5A]",
+  "bg-[#B9B9B9]",
+  "bg-[#B99A63]",
+];
+
 export default function GitHubTelemetry() {
-  const [data, setData] = useState<TelemetryData | null>(null);
+  const [data, setData] = useState<TelemetryPayload | null>(null);
   const [loading, setLoading] = useState(true);
+  const [hoveredDay, setHoveredDay] = useState<HeatmapDay | null>(null);
+  const [hoveredLang, setHoveredLang] = useState<LanguageMetric | null>(null);
+  const [showTimeline, setShowTimeline] = useState(true);
 
   useEffect(() => {
     let active = true;
     fetch("/api/github")
-      .then((res) => res.json())
-      .then((json: TelemetryData) => {
+      .then((r) => r.json())
+      .then((json: TelemetryPayload) => {
         if (active) setData(json);
       })
       .catch(() => {
         if (active) {
-          setData({
-            available: false,
-            reason: "Unable to query telemetry endpoint.",
-            username: "akashyadav1284",
-          });
+          setData({ available: false, reason: "Telemetry endpoint unreachable.", username: "akashyadav1284" });
         }
       })
       .finally(() => {
         if (active) setLoading(false);
       });
-
     return () => {
       active = false;
     };
   }, []);
 
+  // Group heatmap days into 52 columns of 7 rows
+  const weeks: HeatmapDay[][] = [];
+  if (data?.heatmap) {
+    for (let i = 0; i < data.heatmap.length; i += 7) {
+      weeks.push(data.heatmap.slice(i, i + 7));
+    }
+  }
+
   return (
-    <section id="telemetry" className="relative z-10 border-t border-[#161618] py-28 md:py-36">
+    <section id="telemetry" className="relative z-10 border-t border-[#191919] py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-[11px] tracking-[0.3em] text-[#C6A56B]">
-              <GlitchText text="04 // GITHUB TELEMETRY INSTRUMENT" />
+            <p className="font-mono text-[11px] tracking-[0.3em] text-[#B99A63]">
+              <GlitchText text="04 // INTERACTIVE GITHUB TELEMETRY" />
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#F4F4F4] md:text-5xl">
-              Live Repository Telemetry
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#EEEEEE] md:text-5xl">
+              Live Engineering Activity
             </h2>
           </div>
+
           <a
             href="https://github.com/akashyadav1284"
             target="_blank"
             rel="noopener noreferrer"
             data-magnetic
             data-cursor-label="OPEN"
-            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#BFC1C3] hover:text-[#C6A56B]"
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-[#B9B9B9] hover:text-[#B99A63]"
           >
             <span>@AKASHYADAV1284</span>
-            <ArrowUpRight className="h-4 w-4 text-[#C6A56B]" />
+            <ArrowUpRight className="h-4 w-4 text-[#B99A63]" />
           </a>
         </div>
 
-        <ObsidianSurface chamfer="lg">
-          <div className="p-8 md:p-10">
+        <ObsidianSurface chamfer="lg" tilt={false}>
+          <div className="p-7 md:p-10">
             {loading ? (
-              <div className="py-12 font-mono text-xs tracking-[0.24em] text-[#777B80]">
-                SYNCHRONIZING GITHUB TELEMETRY...
+              <div className="py-12 font-mono text-xs tracking-[0.24em] text-[#77797D]">
+                SYNCHRONIZING REAL GITHUB TELEMETRY...
               </div>
             ) : data && data.available ? (
               <div className="space-y-10">
-                {/* Circular Titanium Gauges */}
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  <CircularGauge
-                    label="PUBLIC REPOSITORIES"
-                    value={data.publicRepos ?? 0}
-                    max={30}
-                  />
-                  <CircularGauge label="STARS EARNED" value={data.totalStars ?? 0} max={25} />
-                  <CircularGauge label="FOLLOWERS" value={data.followers ?? 0} max={25} />
-                  <CircularGauge label="REPOSITORY FORKS" value={data.totalForks ?? 0} max={25} />
+                {/* Metallic Numerical Indicators */}
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {[
+                    {
+                      label: "CONTRIBUTIONS (1Y)",
+                      value: data.totalContributions ?? 0,
+                      sub: `${data.activeDays ?? 0} active days`,
+                    },
+                    {
+                      label: "PUBLIC REPOSITORIES",
+                      value: data.publicRepos ?? 0,
+                      sub: data.totalStars !== null && data.totalStars !== undefined
+                        ? `${data.totalStars} stars earned`
+                        : "Live GitHub count",
+                    },
+                    {
+                      label: "CONTRIBUTION STREAK",
+                      value: data.currentStreak ?? 0,
+                      suffix: "D",
+                      sub: `Longest: ${data.longestStreak ?? 0} days`,
+                    },
+                    {
+                      label: data.totalCommits !== null && data.totalCommits !== undefined
+                        ? "COMMITS / PRS / ISSUES"
+                        : "ACTIVE DAYS (1Y)",
+                      value: data.totalCommits ?? data.activeDays ?? 0,
+                      sub:
+                        data.pullRequests !== null && data.pullRequests !== undefined
+                          ? `PRs: ${data.pullRequests} · Issues: ${data.issues ?? 0}`
+                          : "Direct from contribution graph",
+                    },
+                  ].map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="chamfer-sm border border-[#1E1E1E] bg-[#080808] p-5"
+                    >
+                      <div className="font-mono text-[10px] tracking-[0.22em] text-[#77797D]">
+                        {metric.label}
+                      </div>
+                      <div className="mt-3 text-4xl font-bold tracking-tight text-[#EEEEEE]">
+                        <AnimatedCounter value={metric.value} suffix={metric.suffix || ""} />
+                      </div>
+                      <div className="mt-2 font-mono text-[10px] tracking-[0.14em] text-[#B99A63]">
+                        {metric.sub}
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
-                {/* Horizontal Language Distribution + Recent Activity */}
-                <div className="grid gap-8 border-t border-[#1D1D1F] pt-8 lg:grid-cols-12">
-                  <div className="lg:col-span-6">
-                    <div className="font-mono text-[10px] tracking-[0.24em] text-[#777B80]">
-                      LANGUAGE DISTRIBUTION (OWN REPOSITORIES)
+                {/* Interactive Contribution Heatmap (Hover for exact Date + Count) */}
+                <div className="border-t border-[#191919] pt-8">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+                    <div className="font-mono text-[10px] tracking-[0.24em] text-[#B9B9B9]">
+                      INTERACTIVE CONTRIBUTION HEATMAP (HOVER CELLS TO INSPECT)
                     </div>
-                    <div className="mt-5 space-y-4">
-                      {(data.languages ?? []).map((lang) => (
-                        <div key={lang.name}>
-                          <div className="mb-1.5 flex items-center justify-between font-mono text-xs">
-                            <span className="text-[#F4F4F4]">{lang.name}</span>
-                            <span className="text-[#C6A56B]">{lang.percentage}%</span>
-                          </div>
-                          <div className="h-1.5 w-full bg-[#151517]">
-                            <div
-                              className="h-full bg-gradient-to-r from-[#806C4B] via-[#C6A56B] to-[#F4F4F4]"
-                              style={{ width: `${lang.percentage}%` }}
+                    <div className="chamfer-sm border border-[#242424] bg-[#080808] px-3.5 py-1.5 font-mono text-[11px] text-[#EEEEEE]">
+                      {hoveredDay ? (
+                        <span>
+                          <span className="text-[#B99A63]">{hoveredDay.date}</span> —{" "}
+                          {hoveredDay.count} contribution{hoveredDay.count === 1 ? "" : "s"}
+                        </span>
+                      ) : (
+                        <span className="text-[#77797D]">HOVER ANY CELL FOR DATE &amp; COUNT</span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto pb-2">
+                    <div className="inline-flex gap-1">
+                      {weeks.map((week, wIdx) => (
+                        <div key={wIdx} className="flex flex-col gap-1">
+                          {week.map((day) => (
+                            <button
+                              key={day.date}
+                              type="button"
+                              aria-label={`${day.date}: ${day.count} contributions`}
+                              onMouseEnter={() => setHoveredDay(day)}
+                              onFocus={() => setHoveredDay(day)}
+                              className={`h-3 w-3 transition-transform duration-150 hover:scale-125 hover:ring-1 hover:ring-[#EEEEEE] ${
+                                HEATMAP_PALETTE[Math.min(4, Math.max(0, day.level))]
+                              }`}
                             />
-                          </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Interactive Language Distribution (Hover for Exact % + Repo Count) */}
+                <div className="grid gap-8 border-t border-[#191919] pt-8 lg:grid-cols-12">
+                  <div className="lg:col-span-6">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] tracking-[0.24em] text-[#B9B9B9]">
+                        LANGUAGE DISTRIBUTION
+                      </span>
+                      <span className="font-mono text-[11px] text-[#B99A63]">
+                        {hoveredLang
+                          ? `${hoveredLang.name}: ${hoveredLang.percentage}% (${hoveredLang.count} repos)`
+                          : "HOVER LANGUAGE"}
+                      </span>
+                    </div>
+
+                    {/* Segmented Interactive Bar */}
+                    <div className="mt-4 flex h-2.5 w-full overflow-hidden bg-[#141414]">
+                      {(data.languages ?? []).map((lang, i) => {
+                        const colors = ["bg-[#EEEEEE]", "bg-[#B99A63]", "bg-[#B9B9B9]", "bg-[#5A5A5A]"];
+                        return (
+                          <div
+                            key={lang.name}
+                            onMouseEnter={() => setHoveredLang(lang)}
+                            onMouseLeave={() => setHoveredLang(null)}
+                            style={{ width: `${lang.percentage}%` }}
+                            className={`h-full cursor-pointer transition-opacity hover:opacity-100 ${
+                              colors[i % colors.length]
+                            } ${hoveredLang && hoveredLang.name !== lang.name ? "opacity-40" : "opacity-95"}`}
+                          />
+                        );
+                      })}
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-2 gap-3">
+                      {(data.languages ?? []).map((lang) => (
+                        <div
+                          key={lang.name}
+                          onMouseEnter={() => setHoveredLang(lang)}
+                          onMouseLeave={() => setHoveredLang(null)}
+                          className={`chamfer-sm flex cursor-pointer items-center justify-between border px-4 py-2.5 font-mono text-xs transition-colors ${
+                            hoveredLang?.name === lang.name
+                              ? "border-[#B99A63] bg-[#141414] text-[#EEEEEE]"
+                              : "border-[#1E1E1E] bg-[#080808] text-[#B9B9B9]"
+                          }`}
+                        >
+                          <span>{lang.name}</span>
+                          <span className="text-[#B99A63]">{lang.percentage}%</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
+                  {/* Expandable Timeline & Repository Activity */}
                   <div className="lg:col-span-6">
-                    <div className="font-mono text-[10px] tracking-[0.24em] text-[#777B80]">
-                      RECENT REPOSITORY SIGNALS
-                    </div>
-                    <div className="mt-5 divide-y divide-[#1B1B1D] border border-[#1E1E20] bg-[#070708]">
-                      {(data.recentRepos ?? []).map((repo) => (
-                        <a
-                          key={repo.name}
-                          href={repo.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#111113]"
-                        >
-                          <div>
-                            <div className="text-sm font-medium text-[#F4F4F4]">{repo.name}</div>
-                            <div className="mt-0.5 font-mono text-[10px] text-[#777B80]">
-                              {repo.language || "Multi-Language"} · Updated{" "}
-                              {new Date(repo.pushedAt).toLocaleDateString("en-US", {
-                                month: "short",
-                                day: "numeric",
-                                year: "numeric",
-                              })}
-                            </div>
-                          </div>
-                          <ArrowUpRight className="h-4 w-4 text-[#C6A56B]" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowTimeline((prev) => !prev)}
+                      className="flex w-full items-center justify-between font-mono text-[10px] tracking-[0.24em] text-[#B9B9B9]"
+                    >
+                      <span>RECENT REPOSITORY TIMELINE</span>
+                      <ChevronDown
+                        className={`h-4 w-4 text-[#B99A63] transition-transform ${
+                          showTimeline ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
 
-                {/* Live Monochrome Contribution Snake */}
-                <div className="border-t border-[#1D1D1F] pt-8">
-                  <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[#777B80]">
-                    <span>AUTOMATED CONTRIBUTION SEQUENCE</span>
-                    <span>SOURCE: AKASHYADAV1284/OUTPUT</span>
-                  </div>
-                  <div className="overflow-hidden border border-[#1D1D1F] bg-[#050505] p-2">
-                    <img
-                      src="https://raw.githubusercontent.com/akashyadav1284/akashyadav1284/output/github-contribution-grid-snake-dark.svg"
-                      alt="GitHub Contribution Snake"
-                      loading="lazy"
-                      className="w-full"
-                    />
+                    <AnimatePresence initial={false}>
+                      {showTimeline && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="mt-4 divide-y divide-[#191919] overflow-hidden border border-[#1E1E1E] bg-[#080808]"
+                        >
+                          {(data.recentRepos ?? []).map((repo) => (
+                            <a
+                              key={repo.name}
+                              href={repo.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[#101010]"
+                            >
+                              <div>
+                                <div className="text-sm font-medium text-[#EEEEEE]">{repo.name}</div>
+                                <div className="mt-0.5 font-mono text-[10px] text-[#77797D]">
+                                  {repo.language} ·{" "}
+                                  {new Date(repo.pushedAt).toLocaleDateString("en-US", {
+                                    month: "short",
+                                    day: "numeric",
+                                    year: "numeric",
+                                  })}
+                                </div>
+                              </div>
+                              <ArrowUpRight className="h-4 w-4 text-[#B99A63]" />
+                            </a>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="space-y-4 py-6">
-                <div className="font-mono text-xs tracking-[0.2em] text-[#C6A56B]">
-                  TELEMETRY FALLBACK ACTIVE
+              <div className="space-y-4 py-8">
+                <div className="font-mono text-xs tracking-[0.22em] text-[#B99A63]">
+                  TELEMETRY FALLBACK
                 </div>
-                <p className="max-w-xl text-sm text-[#777B80]">
-                  {data?.reason ||
-                    "GitHub REST API rate limit reached from this environment. View live verified metrics directly on GitHub."}
+                <p className="text-sm text-[#B9B9B9]">
+                  {data?.reason || "Unable to fetch live GitHub telemetry from this network."}
                 </p>
-                <a
-                  href="https://github.com/akashyadav1284"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="chamfer-sm inline-flex items-center gap-2 border border-[#2C2C2E] bg-[#0D0D0E] px-4 py-2 font-mono text-xs text-[#F4F4F4]"
-                >
-                  <span>INSPECT GITHUB PROFILE</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#C6A56B]" />
-                </a>
               </div>
             )}
           </div>
