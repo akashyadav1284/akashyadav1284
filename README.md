@@ -6,22 +6,17 @@
 
 <br />
 
-<!-- ==================== 01: IDENTITY COMPOSITION (NO TEXT-HEAVY BOXES) ==================== -->
 <div align="center">
-  <img src="assets/akash-profile.jpg" alt="Akash Yadav" width="175" />
-  <br /><br />
-  <img src="assets/identity-plate.svg" alt="Personal Identity & Specialization" width="100%" />
-</div>
-
-<div align="center">
+  <img src="assets/akash-portrait-print.webp" alt="Akash Yadav" width="240" />
+  <br />
   <sub>
-    <a href="https://portfolio-akash-rho.vercel.app"><b>EXPERIENCE INTERACTIVE 3D PORTFOLIO ↗</b></a>
-    &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+    <a href="https://portfolio-akash-rho.vercel.app"><b>INTERACTIVE 3D PORTFOLIO ↗</b></a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="https://www.linkedin.com/in/akasxhyadav/">LinkedIn ↗</a>
-    &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="mailto:akashyadav9992462520@gmail.com">Email ↗</a>
-    &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
-    <a href="./portfolio">Source (Next.js + Three.js) ↗</a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="./portfolio">Source ↗</a>
   </sub>
 </div>
 
@@ -31,16 +26,15 @@
   <img src="assets/section-divider.svg" alt="Divider" width="100%" />
 </p>
 
-<!-- ==================== 02: TECHNICAL ARCHITECTURE ==================== -->
 <div align="center">
-  <img src="assets/architecture-matrix.svg" alt="Five Independent Engineering Systems" width="100%" />
+  <img src="assets/architecture-matrix.svg" alt="Technical Architecture — Five Core Systems" width="100%" />
 </div>
 
 <br />
 
 <div align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=cpp,c,py,ts,js,react,nextjs,tailwind,nodejs,express,fastapi,mongodb,mysql,firebase,tensorflow,pytorch,sklearn,docker,git,github,vercel,arduino&perline=11&theme=dark" alt="Verified Stack Logos" />
+    <img src="https://skillicons.dev/icons?i=cpp,c,py,ts,js,react,nextjs,tailwind,nodejs,express,fastapi,mongodb,mysql,firebase,tensorflow,pytorch,sklearn,docker,git,github,vercel,arduino&perline=11&theme=dark" alt="Engineering Stack" />
   </a>
 </div>
 
@@ -48,7 +42,6 @@
   <img src="assets/section-divider.svg" alt="Divider" width="100%" />
 </p>
 
-<!-- ==================== 03: SELECTED ENGINEERING CASE STUDIES ==================== -->
 ### `03` — ENGINEERING GALLERY
 
 **`01` &nbsp; AI-Based IoT Sensor Anomaly Detection** — FastAPI inference, 6 ML models, ESP32 firmware & React analytics dashboard.  
@@ -75,7 +68,6 @@
   <img src="assets/section-divider.svg" alt="Divider" width="100%" />
 </p>
 
-<!-- ==================== 04: LIVE TELEMETRY & CONTRIBUTION STREAM ==================== -->
 <div align="center">
   <img src="assets/telemetry-card.svg" alt="Live Black Matter GitHub Telemetry" width="100%" />
 </div>

@@ -8,11 +8,11 @@ interface GlitchTextProps {
   className?: string;
 }
 
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789//_";
+const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789//_#%";
 
 export default function GlitchText({ text, className = "" }: GlitchTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "-40px" });
   const [display, setDisplay] = useState(text);
   const [pulse, setPulse] = useState(false);
 
@@ -21,7 +21,7 @@ export default function GlitchText({ text, className = "" }: GlitchTextProps) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let step = 0;
-    const totalSteps = 10;
+    const totalSteps = 14;
 
     const raf = requestAnimationFrame(() => setPulse(true));
     const interval = setInterval(() => {
@@ -34,7 +34,7 @@ export default function GlitchText({ text, className = "" }: GlitchTextProps) {
         .map((ch, idx) => {
           if (ch === " ") return " ";
           if (idx < lockedCount) return ch;
-          return CHARS[(idx * 7 + step) % CHARS.length];
+          return CHARS[(idx * 7 + step * 3) % CHARS.length];
         })
         .join("");
 
@@ -43,9 +43,9 @@ export default function GlitchText({ text, className = "" }: GlitchTextProps) {
       if (step >= totalSteps) {
         clearInterval(interval);
         setDisplay(text);
-        setTimeout(() => setPulse(false), 180);
+        setTimeout(() => setPulse(false), 260);
       }
-    }, 34);
+    }, 36);
 
     return () => {
       cancelAnimationFrame(raf);

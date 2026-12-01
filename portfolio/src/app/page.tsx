@@ -31,16 +31,18 @@ export default function HomePage() {
       sections.forEach((sec) => {
         gsap.fromTo(
           sec,
-          { opacity: 0.72, y: 28 },
+          { opacity: 0.45, scale: 0.93, y: 52 },
           {
             opacity: 1,
+            scale: 1,
             y: 0,
-            duration: 0.85,
+            duration: 0.95,
             ease: "power3.out",
             scrollTrigger: {
               trigger: sec,
-              start: "top 86%",
-              once: true,
+              start: "top 88%",
+              end: "top 35%",
+              scrub: 0.6,
             },
           }
         );

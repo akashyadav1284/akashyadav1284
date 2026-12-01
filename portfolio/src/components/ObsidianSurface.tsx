@@ -29,8 +29,8 @@ export default function ObsidianSurface({
     const px = ((e.clientX - rect.left) / rect.width) * 100;
     const py = ((e.clientY - rect.top) / rect.height) * 100;
 
-    const rx = tilt ? ((py - 50) / 50) * -4.2 : 0;
-    const ry = tilt ? ((px - 50) / 50) * 4.2 : 0;
+    const rx = tilt ? ((py - 50) / 50) * -6.5 : 0;
+    const ry = tilt ? ((px - 50) / 50) * 6.5 : 0;
 
     setCoords({ x: px, y: py, rx, ry, active: true });
   };
@@ -47,37 +47,37 @@ export default function ObsidianSurface({
       onClick={onClick}
       style={{
         transform: tilt
-          ? `perspective(1200px) rotateX(${coords.rx}deg) rotateY(${coords.ry}deg) translateZ(${
-              coords.active ? "6px" : "0px"
+          ? `perspective(1100px) rotateX(${coords.rx}deg) rotateY(${coords.ry}deg) translateZ(${
+              coords.active ? "12px" : "0px"
             })`
           : undefined,
-        transition: "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+        transition: "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
-      className={`group relative bg-gradient-to-br from-[#2B2B2B] via-[#191919] to-[#292216] p-[1px] shadow-[0_24px_60px_rgba(0,0,0,0.85)] ${clipClass} ${className}`}
+      className={`group relative bg-gradient-to-br from-[#3A3A3D] via-[#1B1B1D] to-[#3B301E] p-[1px] shadow-[0_26px_70px_rgba(0,0,0,0.9)] ${clipClass} ${className}`}
     >
       <div
-        className={`relative h-full w-full overflow-hidden bg-gradient-to-b from-[#101010] via-[#080808] to-[#040404] ${clipClass}`}
+        className={`relative h-full w-full overflow-hidden bg-gradient-to-b from-[#121213] via-[#080809] to-[#040404] ${clipClass}`}
       >
-        {/* Cursor-following glassmorphic refraction & metallic shine */}
+        {/* Enhanced Cursor-Following Glassmorphic Refraction & Tile Shine */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-200"
           style={{
             opacity: coords.active ? 1 : 0,
-            background: `radial-gradient(420px circle at ${coords.x}% ${coords.y}%, rgba(185,154,99,0.13), rgba(238,238,238,0.05) 38%, transparent 72%)`,
+            background: `radial-gradient(380px circle at ${coords.x}% ${coords.y}%, rgba(238,238,238,0.16), rgba(185,154,99,0.14) 36%, transparent 70%)`,
           }}
         />
 
-        {/* Traveling specular light streak on hover */}
+        {/* Diagonal Specular Sheen Sweep on Card Hover */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-[#EEEEEE]/10 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
+          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 skew-x-[-22deg] bg-gradient-to-r from-transparent via-[#EEEEEE]/16 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100"
         />
 
-        {/* Machined top metallic bevel edge */}
+        {/* Top Machined Bevel Highlight */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#B9B9B9]/30 to-transparent"
+          className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-[#B9B9B9]/40 to-transparent"
         />
 
         <div className="relative z-10 h-full">{children}</div>

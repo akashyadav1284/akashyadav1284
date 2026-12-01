@@ -6,43 +6,47 @@ import { TECH_MODULES, type TechItem } from "@/data/portfolioData";
 import GlitchText from "./GlitchText";
 import ObsidianSurface from "./ObsidianSurface";
 
+const SHORT_NAMES: Record<string, string> = {
+  core: "CORE",
+  fullstack: "FULL STACK",
+  ai: "AI / ML",
+  cloud: "CLOUD",
+  iot: "EDGE IOT",
+};
+
 export default function TechArchitecture() {
   const [activeSystemId, setActiveSystemId] = useState(TECH_MODULES[0].id);
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
-  const [selectedTech, setSelectedTech] = useState<TechItem>(TECH_MODULES[0].items[0]);
+  const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
 
   const activeSystem =
     TECH_MODULES.find((m) => m.id === activeSystemId) || TECH_MODULES[0];
 
   const handleSelectSystem = (id: string) => {
     setActiveSystemId(id);
-    const mod = TECH_MODULES.find((m) => m.id === id);
-    if (mod && mod.items.length > 0) {
-      setSelectedTech(mod.items[0]);
-    }
+    setSelectedTech(null);
   };
 
   return (
     <section id="architecture" className="relative z-10 border-t border-[#191919] py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-[11px] tracking-[0.3em] text-[#B99A63]">
-              <GlitchText text="02 // 3D TECHNOLOGY ARCHITECTURE" />
+              <GlitchText text="02 // TECHNICAL ARCHITECTURE" />
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#EEEEEE] md:text-5xl">
-              Five Core Engineering Systems
+            <h2 className="mt-3 text-4xl font-bold tracking-tight text-[#EEEEEE] md:text-6xl">
+              FIVE SYSTEMS
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#77797D]">
-            Select an engineering system below. Hover any node for reflective elevation, or click to
-            inspect verified repository applications.
-          </p>
+          <span className="font-mono text-xs tracking-[0.22em] text-[#77797D]">
+            SELECT SYSTEM · CLICK NODE FOR USAGE
+          </span>
         </div>
 
-        {/* 5 System Selector Rails */}
-        <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {TECH_MODULES.map((mod) => {
+        {/* Minimal Large-Typography System Tabs */}
+        <div className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {TECH_MODULES.map((mod, idx) => {
             const active = mod.id === activeSystemId;
             return (
               <button
@@ -50,148 +54,112 @@ export default function TechArchitecture() {
                 type="button"
                 onClick={() => handleSelectSystem(mod.id)}
                 data-magnetic
-                data-cursor-label="SYS"
-                className={`chamfer-sm border px-4 py-4 text-left transition-all duration-300 ${
+                data-cursor-label={`0${idx + 1}`}
+                className={`chamfer-sm border px-5 py-5 text-left transition-all duration-300 ${
                   active
-                    ? "border-[#B99A63] bg-[#101010] shadow-[0_12px_30px_rgba(0,0,0,0.7)]"
-                    : "border-[#191919] bg-[#080808] hover:border-[#2E2E2E]"
+                    ? "border-[#B99A63] bg-[#101010] shadow-[0_18px_40px_rgba(0,0,0,0.85)]"
+                    : "border-[#191919] bg-[#080808] hover:border-[#333333]"
                 }`}
               >
-                <div className="font-mono text-[10px] tracking-[0.22em] text-[#B99A63]">
-                  {mod.code}
+                <div className="font-mono text-[10px] tracking-[0.24em] text-[#B99A63]">
+                  0{idx + 1}
                 </div>
-                <div className="mt-1.5 text-xs font-semibold tracking-[0.12em] text-[#EEEEEE]">
-                  {mod.title}
+                <div className="mt-2 text-xl font-bold tracking-wider text-[#EEEEEE]">
+                  {SHORT_NAMES[mod.id] || mod.title}
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Active 3D Architectural System Stage */}
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left: Interactive 3D Tech Nodes */}
-          <div className="lg:col-span-7">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {activeSystem.items.map((item) => {
-                const isSelected = selectedTech.name === item.name;
-                const dimmed = hoveredTech !== null && hoveredTech !== item.name;
+        {/* Minimal High-Impact 3D Logo Tiles */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {activeSystem.items.map((item) => {
+            const isSelected = selectedTech?.name === item.name;
+            const dimmed = hoveredTech !== null && hoveredTech !== item.name;
 
-                return (
-                  <motion.div
-                    key={item.name}
-                    layout
-                    whileHover={{ y: -7, scale: 1.015 }}
-                    transition={{ duration: 0.25 }}
-                    onMouseEnter={() => setHoveredTech(item.name)}
-                    onMouseLeave={() => setHoveredTech(null)}
-                    className={`transition-opacity duration-300 ${
-                      dimmed ? "opacity-45" : "opacity-100"
-                    }`}
+            return (
+              <motion.div
+                key={item.name}
+                layout
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ duration: 0.25 }}
+                onMouseEnter={() => setHoveredTech(item.name)}
+                onMouseLeave={() => setHoveredTech(null)}
+                className={`transition-opacity duration-300 ${
+                  dimmed ? "opacity-40" : "opacity-100"
+                }`}
+              >
+                <ObsidianSurface
+                  tilt
+                  chamfer="md"
+                  onClick={() => setSelectedTech(isSelected ? null : item)}
+                  className={`cursor-pointer ${
+                    isSelected ? "ring-1 ring-[#B99A63]" : ""
+                  }`}
+                >
+                  <div
+                    data-magnetic
+                    data-cursor-label="NODE"
+                    className="flex items-center justify-between p-7"
                   >
-                    <ObsidianSurface
-                      tilt
-                      chamfer="md"
-                      onClick={() => setSelectedTech(item)}
-                      className={`cursor-pointer ${
-                        isSelected ? "ring-1 ring-[#B99A63]/75" : ""
-                      }`}
-                    >
-                      <div
-                        data-magnetic
-                        data-cursor-label="NODE"
-                        className="flex flex-col justify-between p-6"
-                      >
-                        <div className="flex items-center justify-between gap-4">
-                          <div className="flex h-11 w-11 items-center justify-center border border-[#242424] bg-[#030303] p-2">
-                            <img
-                              src={item.logo}
-                              alt={item.name}
-                              className="h-6 w-6 object-contain"
-                            />
-                          </div>
-                          <span className="font-mono text-[10px] tracking-[0.2em] text-[#B99A63]">
-                            {item.projects.length} PROJECTS
-                          </span>
-                        </div>
-
-                        <h3 className="mt-5 text-base font-semibold tracking-wide text-[#EEEEEE]">
-                          {item.name}
-                        </h3>
-                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#77797D]">
-                          {item.role}
-                        </p>
-                      </div>
-                    </ObsidianSurface>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right: Live Inspection Compartment */}
-          <div className="lg:col-span-5">
-            <ObsidianSurface chamfer="lg" tilt={false} className="h-full">
-              <div className="flex h-full flex-col justify-between p-8">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={selectedTech.name}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <div className="font-mono text-[10px] tracking-[0.24em] text-[#B99A63]">
-                      {`${activeSystem.code} // COMPONENT SPECIFICATION`}
-                    </div>
-
-                    <div className="mt-5 flex items-center gap-4">
-                      <div className="flex h-14 w-14 items-center justify-center border border-[#282828] bg-[#030303] p-2.5">
+                    <div className="flex items-center gap-5">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#262626] bg-[#030303] p-2.5">
                         <img
-                          src={selectedTech.logo}
-                          alt={selectedTech.name}
-                          className="h-8 w-8 object-contain"
+                          src={item.logo}
+                          alt={item.name}
+                          className="h-7 w-7 object-contain"
                         />
                       </div>
                       <div>
-                        <h3 className="text-2xl font-semibold text-[#EEEEEE]">
-                          {selectedTech.name}
+                        <h3 className="text-xl font-bold tracking-wide text-[#EEEEEE]">
+                          {item.name}
                         </h3>
-                        <p className="font-mono text-[10px] tracking-[0.18em] text-[#77797D]">
-                          {activeSystem.title}
+                        <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-[#B99A63]">
+                          {item.projects.length} PROJECTS
                         </p>
                       </div>
                     </div>
-
-                    <p className="mt-6 text-sm leading-relaxed text-[#B9B9B9]">
-                      {selectedTech.role}
-                    </p>
-
-                    <div className="mt-8 border-t border-[#191919] pt-6">
-                      <div className="font-mono text-[10px] tracking-[0.22em] text-[#77797D]">
-                        VERIFIED PROJECT USAGE
-                      </div>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {selectedTech.projects.map((proj) => (
-                          <span
-                            key={proj}
-                            className="chamfer-sm border border-[#262626] bg-[#101010] px-3 py-1.5 font-mono text-xs text-[#EEEEEE]"
-                          >
-                            {proj}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="mt-8 border-t border-[#191919] pt-5 font-mono text-[11px] leading-relaxed text-[#77797D]">
-                  {activeSystem.summary}
-                </div>
-              </div>
-            </ObsidianSurface>
-          </div>
+                  </div>
+                </ObsidianSurface>
+              </motion.div>
+            );
+          })}
         </div>
+
+        {/* Click-Revealed Minimal Project Usage Bar */}
+        <AnimatePresence>
+          {selectedTech && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.25 }}
+              className="mt-6"
+            >
+              <ObsidianSurface chamfer="sm" tilt={false}>
+                <div className="flex flex-wrap items-center justify-between gap-4 px-7 py-5">
+                  <div>
+                    <span className="font-mono text-[10px] tracking-[0.22em] text-[#B99A63]">
+                      {selectedTech.name.toUpperCase()}
+                    </span>
+                    <p className="mt-1 text-sm text-[#B9B9B9]">{selectedTech.role}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedTech.projects.map((p) => (
+                      <span
+                        key={p}
+                        className="chamfer-sm border border-[#282828] bg-[#101010] px-3 py-1 font-mono text-[11px] text-[#EEEEEE]"
+                      >
+                        {p}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </ObsidianSurface>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

@@ -225,9 +225,8 @@ export default function GitHubTelemetry() {
                               aria-label={`${day.date}: ${day.count} contributions`}
                               onMouseEnter={() => setHoveredDay(day)}
                               onFocus={() => setHoveredDay(day)}
-                              className={`h-3 w-3 transition-transform duration-150 hover:scale-125 hover:ring-1 hover:ring-[#EEEEEE] ${
-                                HEATMAP_PALETTE[Math.min(4, Math.max(0, day.level))]
-                              }`}
+                              className={`h-3 w-3 transition-transform duration-150 hover:scale-125 hover:ring-1 hover:ring-[#EEEEEE] ${HEATMAP_PALETTE[Math.min(4, Math.max(0, day.level))]
+                                }`}
                             />
                           ))}
                         </div>
@@ -260,9 +259,8 @@ export default function GitHubTelemetry() {
                             onMouseEnter={() => setHoveredLang(lang)}
                             onMouseLeave={() => setHoveredLang(null)}
                             style={{ width: `${lang.percentage}%` }}
-                            className={`h-full cursor-pointer transition-opacity hover:opacity-100 ${
-                              colors[i % colors.length]
-                            } ${hoveredLang && hoveredLang.name !== lang.name ? "opacity-40" : "opacity-95"}`}
+                            className={`h-full cursor-pointer transition-opacity hover:opacity-100 ${colors[i % colors.length]
+                              } ${hoveredLang && hoveredLang.name !== lang.name ? "opacity-40" : "opacity-95"}`}
                           />
                         );
                       })}
@@ -274,11 +272,10 @@ export default function GitHubTelemetry() {
                           key={lang.name}
                           onMouseEnter={() => setHoveredLang(lang)}
                           onMouseLeave={() => setHoveredLang(null)}
-                          className={`chamfer-sm flex cursor-pointer items-center justify-between border px-4 py-2.5 font-mono text-xs transition-colors ${
-                            hoveredLang?.name === lang.name
-                              ? "border-[#B99A63] bg-[#141414] text-[#EEEEEE]"
-                              : "border-[#1E1E1E] bg-[#080808] text-[#B9B9B9]"
-                          }`}
+                          className={`chamfer-sm flex cursor-pointer items-center justify-between border px-4 py-2.5 font-mono text-xs transition-colors ${hoveredLang?.name === lang.name
+                            ? "border-[#B99A63] bg-[#141414] text-[#EEEEEE]"
+                            : "border-[#1E1E1E] bg-[#080808] text-[#B9B9B9]"
+                            }`}
                         >
                           <span>{lang.name}</span>
                           <span className="text-[#B99A63]">{lang.percentage}%</span>
@@ -296,9 +293,8 @@ export default function GitHubTelemetry() {
                     >
                       <span>RECENT REPOSITORY TIMELINE</span>
                       <ChevronDown
-                        className={`h-4 w-4 text-[#B99A63] transition-transform ${
-                          showTimeline ? "rotate-180" : ""
-                        }`}
+                        className={`h-4 w-4 text-[#B99A63] transition-transform ${showTimeline ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
 

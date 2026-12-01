@@ -101,11 +101,10 @@ export default function MagneticCursor() {
         className="pointer-events-none fixed left-0 top-0 z-[9998] -ml-6 -mt-6 flex h-12 w-12 items-center justify-center"
       >
         <div
-          className={`flex items-center justify-center border transition-all duration-200 ${
-            hovered
-              ? "h-12 w-12 rotate-45 border-[#B99A63] bg-[#B99A63]/10"
-              : "h-7 w-7 rounded-full border-[#B9B9B9]/40"
-          }`}
+          className={`flex items-center justify-center border transition-all duration-200 ${hovered
+            ? "h-12 w-12 rotate-45 border-[#B99A63] bg-[#B99A63]/10"
+            : "h-7 w-7 rounded-full border-[#B9B9B9]/40"
+            }`}
         >
           {label && (
             <span className="-rotate-45 font-mono text-[8px] font-medium tracking-[0.18em] text-[#EEEEEE]">
