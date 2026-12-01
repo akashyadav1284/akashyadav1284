@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Layers, Lock } from "lucide-react";
-import { ENGINEERING_PROJECTS, type EngineeringProject } from "@/data/portfolioData";
+import { ALL_REPOS_GRAVITY, ENGINEERING_PROJECTS, type EngineeringProject } from "@/data/portfolioData";
 import GlitchText from "./GlitchText";
 import ObsidianSurface from "./ObsidianSurface";
 
@@ -315,6 +315,101 @@ export default function ProjectsStage() {
             </ObsidianSurface>
           </motion.div>
         </AnimatePresence>
+
+        {/* Free-Fall Gravity Repository Matrix (All 12 Repositories) */}
+        <div className="mt-20 border-t border-[#191919] pt-14">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span className="font-mono text-[10px] tracking-[0.26em] text-[#B99A63]">
+                ALL REPOSITORIES // FREE-FALL GRAVITY DROP
+              </span>
+              <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#EEEEEE] md:text-3xl">
+                COMPLETE REPOSITORY MATRIX
+              </h3>
+            </div>
+            <span className="font-mono text-[10px] tracking-[0.2em] text-[#77797D]">
+              12 SYSTEMS · CLICK TO LAUNCH
+            </span>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {ALL_REPOS_GRAVITY.map((repo, idx) => (
+              <motion.div
+                key={repo.slug}
+                initial={{ opacity: 0, y: -140, rotate: idx % 2 === 0 ? -9 : 9 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  type: "spring",
+                  stiffness: 170,
+                  damping: 13,
+                  mass: 1.15,
+                  delay: idx * 0.06,
+                }}
+              >
+                <ObsidianSurface tilt chamfer="sm" className="h-full">
+                  <div
+                    data-magnetic
+                    data-cursor-label="REPO"
+                    className="flex h-full flex-col justify-between p-5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className="font-mono text-[10px] tracking-[0.22em]"
+                        style={{ color: repo.accent }}
+                      >
+                        {repo.num}
+                      </span>
+                      <span className="font-mono text-[9px] tracking-[0.18em] text-[#77797D]">
+                        {repo.liveUrl ? "LIVE" : repo.repoUrl ? "PUBLIC" : "PRIVATE"}
+                      </span>
+                    </div>
+
+                    <div className="mt-4">
+                      <h4 className="text-lg font-bold tracking-wide text-[#EEEEEE]">
+                        {repo.name}
+                      </h4>
+                      <p
+                        className="mt-1 font-mono text-[10px] tracking-[0.16em]"
+                        style={{ color: repo.accent }}
+                      >
+                        {repo.tag}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center justify-between border-t border-[#191919] pt-3 font-mono text-[10px] text-[#77797D]">
+                      <span>{repo.stack}</span>
+                      <div className="flex items-center gap-2">
+                        {repo.repoUrl && (
+                          <a
+                            href={repo.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${repo.name} repository`}
+                            className="text-[#B9B9B9] hover:text-[#EEEEEE]"
+                          >
+                            <Code2 className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                        {repo.liveUrl && (
+                          <a
+                            href={repo.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${repo.name} live demo`}
+                            className="text-[#B99A63] hover:text-[#EEEEEE]"
+                          >
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </ObsidianSurface>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </motion.div>
     </section>
   );

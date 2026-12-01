@@ -68,25 +68,24 @@
   <img src="assets/section-divider.svg" alt="Divider" width="100%" />
 </p>
 
-### `03` — ENGINEERING GALLERY
+### `03` — REPOSITORY DROP GALLERY
 
-**`01` &nbsp; AI-Based IoT Sensor Anomaly Detection** — FastAPI inference, 6 ML models, ESP32 firmware & React analytics dashboard.  
-`FastAPI` · `React 18` · `TypeScript` · `MongoDB` · `ESP32` · `Docker` — [Repository ↗](https://github.com/akashyadav1284/AI-Anomaly) · [Live ↗](https://ai-anomaly.vercel.app)
-
-**`02` &nbsp; DarkTrace (Aegis.SOC)** — Real-time AI Security Operations Center using Isolation Forest, Random Forest & WebSocket IDS streams.  
-`Next.js` · `Node.js` · `Socket.io` · `Flask` · `Scikit-learn` · `MongoDB` — [Repository ↗](https://github.com/akashyadav1284/DarkTrace)
-
-**`03` &nbsp; FleetCargex** — Multi-surface cargo logistics platform spanning User, Driver, Agency & Admin portals with real-time socket dispatch.  
-`Next.js` · `TypeScript` · `Node.js` · `Express` · `MongoDB` · `Firebase` — *Private Production Architecture*
-
-**`04` &nbsp; CREST Innovation Studio Platform** — Interactive WebGL mission-control website built for CREST Club (Robotics & AI, LPU).  
-`React` · `Next.js` · `Three.js` · `GSAP` · `Node.js` · `MongoDB` — [Repository ↗](https://github.com/akashyadav1284/Crest)
-
-**`05` &nbsp; Campus Super Hub** — AI email summarizer and campus utility dashboard prototyped for IIT Ropar Advitiya'26.  
-`FastAPI` · `Python` · `MySQL` · `JavaScript` — [Repository ↗](https://github.com/akashyadav1284/campus-Super-Hub)
-
-**`06` &nbsp; CrashSense AI & Wavechat** — Statistical ML simulation workbench alongside a live WebSocket messaging application.  
-`Next.js 15` · `FastAPI` · `XGBoost` · `JavaScript` — [CrashSense ↗](https://github.com/akashyadav1284/crashsense-ai) · [Wavechat ↗](https://github.com/akashyadav1284/Wavechat) · [Live ↗](https://wavechat-bay.vercel.app)
+<div align="center">
+  <a href="https://github.com/akashyadav1284/AI-Anomaly"><img src="assets/repos/ai-anomaly.svg" alt="AI-Anomaly" width="215" /></a>
+  <a href="https://github.com/akashyadav1284/DarkTrace"><img src="assets/repos/darktrace.svg" alt="DarkTrace" width="215" /></a>
+  <a href="https://portfolio-akash-rho.vercel.app/#projects"><img src="assets/repos/fleetcargex.svg" alt="FleetCargex" width="215" /></a>
+  <a href="https://github.com/akashyadav1284/Crest"><img src="assets/repos/crest.svg" alt="CREST 3D" width="215" /></a>
+  <br />
+  <a href="https://github.com/akashyadav1284/campus-Super-Hub"><img src="assets/repos/campus-super-hub.svg" alt="Campus Super Hub" width="215" /></a>
+  <a href="https://github.com/akashyadav1284/crashsense-ai"><img src="assets/repos/crashsense-ai.svg" alt="CrashSense AI" width="215" /></a>
+  <a href="https://github.com/akashyadav1284/Wavechat"><img src="assets/repos/wavechat.svg" alt="Wavechat" width="215" /></a>
+  <a href="https://github.com/akashyadav1284/Portfolio"><img src="assets/repos/portfolio.svg" alt="Portfolio" width="215" /></a>
+  <br />
+  <a href="https://github.com/akashyadav1284/Veritas-Fact-Checker"><img src="assets/repos/veritas.svg" alt="Veritas AI" width="215" /></a>
+  <a href="https://github.com/akashyadav1284/Sportshield"><img src="assets/repos/sportshield.svg" alt="Sportshield" width="215" /></a>
+  <a href="https://github.com/akashyadav1284/AI-Seema"><img src="assets/repos/ai-seema.svg" alt="AI-Seema" width="215" /></a>
+  <a href="https://github.com/akashyadav1284/AB-reality"><img src="assets/repos/ab-reality.svg" alt="AB-reality" width="215" /></a>
+</div>
 
 <br />
 

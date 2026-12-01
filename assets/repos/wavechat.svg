@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 156" width="280" height="156" fill="none">
+  <defs>
+    <linearGradient id="rb-wavechat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141416" />
+      <stop offset="100%" stop-color="#070708" />
+    </linearGradient>
+    <clipPath id="clip-wavechat">
+      <polygon points="14,2 266,2 278,14 278,142 266,154 14,154 2,142 2,14" />
+    </clipPath>
+    <style>
+      @keyframes freefall-wavechat {
+        0%   { transform: translateY(-120px) rotate(-14deg); opacity: 0; }
+        18%  { opacity: 1; }
+        48%  { transform: translateY(4px) rotate(3deg); opacity: 1; }
+        64%  { transform: translateY(-16px) rotate(-2deg); }
+        78%  { transform: translateY(2px) rotate(1deg); }
+        88%  { transform: translateY(-5px) rotate(0deg); }
+        100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+      }
+      @keyframes impact-wavechat {
+        0%, 44% { transform: scale(0.4); opacity: 0; }
+        52% { transform: scale(1.0); opacity: 0.75; }
+        75%, 100% { transform: scale(1.7); opacity: 0; }
+      }
+      .drop-logo {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: freefall-wavechat 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.84s both;
+      }
+      .impact-ring {
+        transform-origin: 42px 42px;
+        animation: impact-wavechat 1.8s ease-out 0.84s both;
+      }
+      .r-num { font-family: 'SF Mono', 'JetBrains Mono', Menlo, monospace; font-size: 9.5px; letter-spacing: 0.22em; fill: #B99A63; }
+      .r-title { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 0.06em; fill: #EEEEEE; }
+      .r-tag { font-family: 'SF Mono', 'JetBrains Mono', Menlo, monospace; font-size: 9.5px; letter-spacing: 0.16em; fill: #38BDF8; }
+      .r-stack { font-family: 'SF Mono', 'JetBrains Mono', Menlo, monospace; font-size: 9px; letter-spacing: 0.14em; fill: #77797D; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip-wavechat)">
+    <polygon points="14,2 266,2 278,14 278,142 266,154 14,154 2,142 2,14" fill="url(#rb-wavechat)" stroke="#262629" stroke-width="1.2" />
+    <line x1="18" y1="2.5" x2="140" y2="2.5" stroke="#38BDF8" stroke-width="2" />
+
+    <!-- Recessed Socket + Impact Shockwave -->
+    <rect x="16" y="16" width="52" height="52" rx="8" fill="#040405" stroke="#222225" />
+    <circle cx="42" cy="42" r="18" stroke="#38BDF8" stroke-width="1.2" class="impact-ring" />
+
+    <!-- Free-Fall Gravity Dropping Logo -->
+    <g class="drop-logo">
+      <path d="M26 39 C30 31, 35 31, 39 39 C43 47, 48 47, 52 39 C54 35, 56 35, 58 39" stroke="#38BDF8" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="42" cy="48" r="2.2" fill="#EEEEEE"/>
+    </g>
+
+    <!-- Status Pill -->
+    <text x="260" y="30" class="r-num" text-anchor="end">07 · LIVE</text>
+
+    <!-- Short Punchy Typography -->
+    <text x="18" y="96" class="r-title">WAVECHAT</text>
+    <text x="18" y="114" class="r-tag">REALTIME CHAT</text>
+    <line x1="18" y1="126" x2="262" y2="126" stroke="#1C1C1F" />
+    <text x="18" y="142" class="r-stack">REACT · WEBSOCKET</text>
+    <text x="262" y="142" fill="#B99A63" font-family="monospace" font-size="10" text-anchor="end">↗</text>
+  </g>
+</svg>

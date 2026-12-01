@@ -385,6 +385,32 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
   },
 ];
 
+export interface RepoGravityItem {
+  slug: string;
+  num: string;
+  name: string;
+  tag: string;
+  stack: string;
+  accent: string;
+  repoUrl?: string;
+  liveUrl?: string;
+}
+
+export const ALL_REPOS_GRAVITY: RepoGravityItem[] = [
+  { slug: "ai-anomaly", num: "01", name: "AI-Anomaly", tag: "IoT ML Telemetry", stack: "FastAPI · React · ESP32", accent: "#009688", repoUrl: "https://github.com/akashyadav1284/AI-Anomaly", liveUrl: "https://ai-anomaly.vercel.app" },
+  { slug: "darktrace", num: "02", name: "DarkTrace", tag: "AI SOC Defense", stack: "Next.js · Flask · ML", accent: "#E11D48", repoUrl: "https://github.com/akashyadav1284/DarkTrace" },
+  { slug: "fleetcargex", num: "03", name: "FleetCargex", tag: "Cargo Logistics", stack: "Next.js · Node · Socket", accent: "#B99A63" },
+  { slug: "crest", num: "04", name: "Crest", tag: "3D WebGL Mission", stack: "Three.js · GSAP · Next", accent: "#F59E0B", repoUrl: "https://github.com/akashyadav1284/Crest" },
+  { slug: "campus-super-hub", num: "05", name: "campus-Super-Hub", tag: "Campus AI Hub", stack: "FastAPI · MySQL · JS", accent: "#3B82F6", repoUrl: "https://github.com/akashyadav1284/campus-Super-Hub" },
+  { slug: "crashsense-ai", num: "06", name: "crashsense-ai", tag: "ML Drift Lab", stack: "FastAPI · XGB · Next 15", accent: "#10B981", repoUrl: "https://github.com/akashyadav1284/crashsense-ai" },
+  { slug: "wavechat", num: "07", name: "Wavechat", tag: "Realtime Chat", stack: "React · WebSocket", accent: "#38BDF8", repoUrl: "https://github.com/akashyadav1284/Wavechat", liveUrl: "https://wavechat-bay.vercel.app" },
+  { slug: "portfolio", num: "08", name: "Portfolio", tag: "3D WebGL Portal", stack: "Next.js · R3F · Mongo", accent: "#EEEEEE", repoUrl: "https://github.com/akashyadav1284/Portfolio", liveUrl: "https://portfolio-akash-rho.vercel.app" },
+  { slug: "veritas", num: "09", name: "Veritas-Fact-Checker", tag: "Fact Engine", stack: "AI · Search · Python", accent: "#A855F7", repoUrl: "https://github.com/akashyadav1284/Veritas-Fact-Checker" },
+  { slug: "sportshield", num: "10", name: "Sportshield", tag: "AI Sports Guard", stack: "TypeScript · AI", accent: "#F97316", repoUrl: "https://github.com/akashyadav1284/Sportshield", liveUrl: "https://sportshield-ai-eta.vercel.app" },
+  { slug: "ai-seema", num: "11", name: "AI-Seema", tag: "AI Assistant", stack: "JavaScript · Vercel", accent: "#06B6D4", repoUrl: "https://github.com/akashyadav1284/AI-Seema", liveUrl: "https://ai-seema.vercel.app" },
+  { slug: "ab-reality", num: "12", name: "AB-reality", tag: "Digital Space", stack: "TypeScript · Vercel", accent: "#B99A63", repoUrl: "https://github.com/akashyadav1284/AB-reality", liveUrl: "https://abreality.vercel.app" },
+];
+
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     code: "ACH // 01",

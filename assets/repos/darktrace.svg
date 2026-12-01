@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 156" width="280" height="156" fill="none">
+  <defs>
+    <linearGradient id="rb-darktrace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141416" />
+      <stop offset="100%" stop-color="#070708" />
+    </linearGradient>
+    <clipPath id="clip-darktrace">
+      <polygon points="14,2 266,2 278,14 278,142 266,154 14,154 2,142 2,14" />
+    </clipPath>
+    <style>
+      @keyframes freefall-darktrace {
+        0%   { transform: translateY(-120px) rotate(-14deg); opacity: 0; }
+        18%  { opacity: 1; }
+        48%  { transform: translateY(4px) rotate(3deg); opacity: 1; }
+        64%  { transform: translateY(-16px) rotate(-2deg); }
+        78%  { transform: translateY(2px) rotate(1deg); }
+        88%  { transform: translateY(-5px) rotate(0deg); }
+        100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+      }
+      @keyframes impact-darktrace {
+        0%, 44% { transform: scale(0.4); opacity: 0; }
+        52% { transform: scale(1.0); opacity: 0.75; }
+        75%, 100% { transform: scale(1.7); opacity: 0; }
+      }
+      .drop-logo {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: freefall-darktrace 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+      }
+      .impact-ring {
+        transform-origin: 42px 42px;
+        animation: impact-darktrace 1.8s ease-out 0.14s both;
+      }
+      .r-num { font-family: 'SF Mono', 'JetBrains Mono', Menlo, monospace; font-size: 9.5px; letter-spacing: 0.22em; fill: #B99A63; }
+      .r-title { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 0.06em; fill: #EEEEEE; }
+      .r-tag { font-family: 'SF Mono', 'JetBrains Mono', Menlo, monospace; font-size: 9.5px; letter-spacing: 0.16em; fill: #E11D48; }
+      .r-stack { font-family: 'SF Mono', 'JetBrains Mono', Menlo, monospace; font-size: 9px; letter-spacing: 0.14em; fill: #77797D; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip-darktrace)">
+    <polygon points="14,2 266,2 278,14 278,142 266,154 14,154 2,142 2,14" fill="url(#rb-darktrace)" stroke="#262629" stroke-width="1.2" />
+    <line x1="18" y1="2.5" x2="140" y2="2.5" stroke="#E11D48" stroke-width="2" />
+
+    <!-- Recessed Socket + Impact Shockwave -->
+    <rect x="16" y="16" width="52" height="52" rx="8" fill="#040405" stroke="#222225" />
+    <circle cx="42" cy="42" r="18" stroke="#E11D48" stroke-width="1.2" class="impact-ring" />
+
+    <!-- Free-Fall Gravity Dropping Logo -->
+    <g class="drop-logo">
+      <path d="M42 24 L56 30 V42 C56 51 49 57 42 60 C35 57 28 51 28 42 V30 Z" fill="#E11D48" fill-opacity="0.18" stroke="#FB7185" stroke-width="1.8"/><circle cx="42" cy="41" r="4" fill="#EEEEEE"/>
+    </g>
+
+    <!-- Status Pill -->
+    <text x="260" y="30" class="r-num" text-anchor="end">02 · PUBLIC</text>
+
+    <!-- Short Punchy Typography -->
+    <text x="18" y="96" class="r-title">DARKTRACE</text>
+    <text x="18" y="114" class="r-tag">AI SOC DEFENSE</text>
+    <line x1="18" y1="126" x2="262" y2="126" stroke="#1C1C1F" />
+    <text x="18" y="142" class="r-stack">NEXT.JS · FLASK · ML</text>
+    <text x="262" y="142" fill="#B99A63" font-family="monospace" font-size="10" text-anchor="end">↗</text>
+  </g>
+</svg>
