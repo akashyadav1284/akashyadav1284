@@ -1,6 +1,7 @@
 export interface TechItem {
   name: string;
   logo: string;
+  color: string;
   role: string;
   projects: string[];
 }
@@ -51,24 +52,28 @@ export const TECH_MODULES: TechModule[] = [
       {
         name: "C++",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+        color: "#00599C",
         role: "Systems programming, STL containers, and algorithmic problem solving",
         projects: ["DSA Practice", "Competitive Programming"],
       },
       {
         name: "C",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
+        color: "#A8B9CC",
         role: "Procedural systems logic and embedded microcontroller fundamentals",
         projects: ["ESP32 Firmware", "Core Systems"],
       },
       {
         name: "Data Structures & Algorithms",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/thealgorithms/thealgorithms-original.svg",
+        color: "#B99A63",
         role: "Trees, graphs, dynamic programming, and asymptotic complexity analysis",
         projects: ["LeetCode", "Code-A-Haunt Hackathon"],
       },
       {
         name: "Object-Oriented Design",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unifiedmodelinglanguage/unifiedmodelinglanguage-original.svg",
+        color: "#E34F26",
         role: "Modular class hierarchies, interfaces, and decoupled service contracts",
         projects: ["FleetCargex", "AI-Anomaly"],
       },
@@ -85,54 +90,63 @@ export const TECH_MODULES: TechModule[] = [
       {
         name: "TypeScript",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+        color: "#3178C6",
         role: "Strict schema validation and compile-time safety across client and API layers",
         projects: ["AI-Anomaly", "DarkTrace", "Portfolio"],
       },
       {
         name: "JavaScript",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+        color: "#F7DF1E",
         role: "Async runtime logic, WebSocket event loops, and interactive DOM engineering",
         projects: ["FleetCargex", "Wavechat", "Campus Super Hub"],
       },
       {
         name: "Next.js",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+        color: "#EEEEEE",
         role: "App Router architectures, SSR/API routes, and high-craft digital interfaces",
         projects: ["FleetCargex", "DarkTrace", "Crest", "Portfolio"],
       },
       {
         name: "React",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+        color: "#61DAFB",
         role: "Component state orchestration and real-time analytics visualization",
         projects: ["AI-Anomaly", "Crest", "Wavechat"],
       },
       {
         name: "Node.js",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+        color: "#339933",
         role: "Event-driven REST APIs, JWT auth, rate-limiting, and Socket.io streams",
         projects: ["FleetCargex", "DarkTrace", "Crest"],
       },
       {
         name: "Express.js",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+        color: "#B9B9B9",
         role: "Hardened middleware routing with Helmet, Zod validation, and CORS",
         projects: ["FleetCargex", "DarkTrace", "Crest"],
       },
       {
         name: "MongoDB",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+        color: "#47A248",
         role: "Multi-collection document schemas with Mongoose and Atlas indexing",
         projects: ["AI-Anomaly", "FleetCargex", "DarkTrace", "Portfolio"],
       },
       {
         name: "MySQL",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+        color: "#4479A1",
         role: "Normalized relational schema design and structured SQL querying",
         projects: ["Campus Super Hub", "DBMS Practice"],
       },
       {
         name: "Tailwind CSS",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+        color: "#06B6D4",
         role: "Responsive utility architecture and bespoke metallic design tokens",
         projects: ["Portfolio", "DarkTrace", "Crest", "FleetCargex"],
       },
@@ -149,30 +163,35 @@ export const TECH_MODULES: TechModule[] = [
       {
         name: "Python",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+        color: "#3776AB",
         role: "ML modeling, asynchronous FastAPI inference services, and scientific pipelines",
         projects: ["AI-Anomaly", "CrashSense AI", "DarkTrace", "Campus Super Hub"],
       },
       {
         name: "Scikit-learn",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg",
+        color: "#F7931E",
         role: "Isolation Forest, Random Forest, XGBoost, and statistical drift baselines",
         projects: ["AI-Anomaly", "DarkTrace", "CrashSense AI"],
       },
       {
         name: "PyTorch",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
+        color: "#EE4C2C",
         role: "Deep sequence and neural model experimentation for multi-sensor telemetry",
         projects: ["AI-Anomaly", "AI Research Lab"],
       },
       {
         name: "TensorFlow",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg",
+        color: "#FF6F00",
         role: "Neural network architecture training and anomaly threshold evaluation",
         projects: ["AI-Anomaly", "Deep Learning Experiments"],
       },
       {
         name: "FastAPI",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
+        color: "#009688",
         role: "Typed Pydantic v2 inference endpoints and WebSocket prediction streams",
         projects: ["AI-Anomaly", "Campus Super Hub", "CrashSense AI"],
       },
@@ -189,24 +208,28 @@ export const TECH_MODULES: TechModule[] = [
       {
         name: "Docker",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+        color: "#2496ED",
         role: "Multi-stage containerization and Compose orchestration for full-stack ML apps",
         projects: ["AI-Anomaly", "CrashSense AI"],
       },
       {
         name: "Git & GitHub",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+        color: "#EEEEEE",
         role: "CI/CD workflows, automated testing gates, and scheduled SVG pipelines",
         projects: ["CrashSense AI", "akashyadav1284 Profile"],
       },
       {
         name: "Vercel",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
+        color: "#EEEEEE",
         role: "Edge Next.js and React frontend deployments with zero-downtime previews",
         projects: ["AI-Anomaly", "Wavechat", "Portfolio"],
       },
       {
         name: "Firebase",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
+        color: "#FFCA28",
         role: "Cloud messaging, authentication triggers, and real-time operational hooks",
         projects: ["FleetCargex"],
       },
@@ -223,12 +246,14 @@ export const TECH_MODULES: TechModule[] = [
       {
         name: "ESP32 Firmware",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/embeddedc/embeddedc-original.svg",
+        color: "#E7352C",
         role: "Custom C/Arduino `.ino` firmware streaming live hardware telemetry payloads",
         projects: ["AI-Anomaly (ESP32 Firmware)"],
       },
       {
         name: "Arduino",
         logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg",
+        color: "#00979D",
         role: "Rapid hardware prototyping, analog/digital sensor acquisition, and calibration",
         projects: ["AI-Anomaly", "CREST Robotics & AI"],
       },

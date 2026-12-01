@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" width="280" height="120" fill="none">
+  <defs>
+    <linearGradient id="bg-mongodb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141416" />
+      <stop offset="100%" stop-color="#070708" />
+    </linearGradient>
+    <linearGradient id="glass-mongodb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEEEEE" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#47A248" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#080809" stop-opacity="0.92" />
+    </linearGradient>
+    <style>
+      .card { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: center; }
+      .back { opacity: 0; transition: opacity 0.35s ease; }
+      .front { opacity: 1; transition: opacity 0.35s ease; }
+      svg:hover .card { transform: scale(1.02); }
+      svg:hover .front { opacity: 0; }
+      svg:hover .back { opacity: 1; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-size: 16.5px; font-weight: 800; letter-spacing: 0.06em; fill: #EEEEEE; }
+      .role { font-family: 'SF Mono', 'JetBrains Mono', Menlo, monospace; font-size: 9.5px; letter-spacing: 0.14em; fill: #4DB33D; }
+      .detail { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; fill: #EEEEEE; }
+    </style>
+  </defs>
+
+  <g class="card">
+    <!-- Front Machined Tile -->
+    <g class="front">
+      <polygon points="14,2 266,2 278,14 278,106 266,118 14,118 2,106 2,14" fill="url(#bg-mongodb)" stroke="#28282B" stroke-width="1.2" />
+      <line x1="18" y1="2.5" x2="128" y2="2.5" stroke="#47A248" stroke-width="2.2" />
+      <rect x="16" y="21" width="54" height="54" rx="6" fill="#050506" stroke="#47A248" stroke-opacity="0.45" />
+      <g transform="translate(0, 3)">
+        <path d="M43 29 C50 38, 51 49, 43 59 C35 49, 36 38, 43 29 Z" fill="#47A248"/><line x1="43" y1="36" x2="43" y2="62" stroke="#A7F3D0" stroke-width="1.3"/>
+      </g>
+      <text x="84" y="48" class="title">MONGODB</text>
+      <text x="84" y="68" class="role">ATLAS · MONGOOSE</text>
+      <line x1="18" y1="90" x2="262" y2="90" stroke="#1C1C1E" />
+      <text x="18" y="106" fill="#77797D" font-family="monospace" font-size="8.5" letter-spacing="1.8">OFFICIAL STACK // VERIFIED</text>
+      <circle cx="258" cy="103" r="3" fill="#47A248" />
+    </g>
+
+    <!-- Glassmorphic Flip Back (works in direct SVG / hover-enabled viewers) -->
+    <g class="back">
+      <polygon points="14,2 266,2 278,14 278,106 266,118 14,118 2,106 2,14" fill="url(#glass-mongodb)" stroke="#4DB33D" stroke-width="1.4" />
+      <text x="22" y="34" class="role">MONGODB // GLASS SPEC</text>
+      <text x="22" y="62" class="detail">Document Storage</text>
+      <text x="22" y="88" fill="#B9B9B9" font-family="monospace" font-size="9.5" letter-spacing="1.4">ATLAS · MONGOOSE</text>
+    </g>
+  </g>
+</svg>

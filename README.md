@@ -33,7 +33,35 @@
 <br />
 
 <div align="center">
-  <img src="assets/tech-tiles.svg" alt="Verified Production Engineering Stack" width="100%" />
+  <a href="https://portfolio-akash-rho.vercel.app/#architecture">
+    <img src="assets/tiles/cpp.svg" alt="C++ / C" width="215" />
+    <img src="assets/tiles/python.svg" alt="Python" width="215" />
+    <img src="assets/tiles/typescript.svg" alt="TypeScript" width="215" />
+    <img src="assets/tiles/javascript.svg" alt="JavaScript" width="215" />
+  </a>
+  <br />
+  <a href="https://portfolio-akash-rho.vercel.app/#architecture">
+    <img src="assets/tiles/nextjs.svg" alt="Next.js" width="215" />
+    <img src="assets/tiles/react.svg" alt="React" width="215" />
+    <img src="assets/tiles/threejs.svg" alt="Three.js" width="215" />
+    <img src="assets/tiles/tailwind.svg" alt="Tailwind CSS" width="215" />
+  </a>
+  <br />
+  <a href="https://portfolio-akash-rho.vercel.app/#architecture">
+    <img src="assets/tiles/nodejs.svg" alt="Node.js & Express" width="215" />
+    <img src="assets/tiles/fastapi.svg" alt="FastAPI" width="215" />
+    <img src="assets/tiles/mongodb.svg" alt="MongoDB" width="215" />
+    <img src="assets/tiles/mysql.svg" alt="MySQL" width="215" />
+  </a>
+  <br />
+  <a href="https://portfolio-akash-rho.vercel.app/#architecture">
+    <img src="assets/tiles/pytorch.svg" alt="PyTorch & TensorFlow" width="215" />
+    <img src="assets/tiles/sklearn.svg" alt="Scikit-learn" width="215" />
+    <img src="assets/tiles/docker.svg" alt="Docker & CI/CD" width="215" />
+    <img src="assets/tiles/iot.svg" alt="ESP32 & Arduino" width="215" />
+  </a>
+  <br />
+  <sub><i>Interactive 3D Glassmorphic Flip-on-Hover Tiles → <a href="https://portfolio-akash-rho.vercel.app/#architecture">Launch Live Portfolio ↗</a></i></sub>
 </div>
 
 <p align="center">
