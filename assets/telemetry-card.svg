@@ -43,7 +43,7 @@
   <path d="M 1156 348 L 1178 348 L 1192 334 L 1192 312" stroke="#B99A63" stroke-width="1.4" />
 
   <text x="36" y="38" fill="#B99A63" class="mono-xs">04 // TELEMETRY INSTRUMENT — @AKASHYADAV1284</text>
-  <text x="1164" y="38" fill="#77797D" class="mono-xs" text-anchor="end">SYNCED 2026-12-01 06:20 UTC</text>
+  <text x="1164" y="38" fill="#77797D" class="mono-xs" text-anchor="end">SYNCED 2026-12-01 06:21 UTC</text>
   <line x1="36" y1="52" x2="1164" y2="52" stroke="#19191B" stroke-width="1" />
 
   <!-- Top 4 Metallic Gauges (No Duplicated Numbers!) -->
@@ -51,20 +51,20 @@
   <g transform="translate(36, 72)">
     <polygon points="10,0 264,0 274,10 274,84 264,94 10,94 0,84 0,10" fill="url(#bm-card)" stroke="#242426" />
     <text x="20" y="25" fill="#777B80" class="mono-xs">CONTRIBUTIONS (1Y)</text>
-    <text x="20" y="64" class="metric-num">296</text>
+    <text x="20" y="64" class="metric-num">297</text>
     <text x="20" y="82" fill="#B99A63" class="mono-xs" font-size="8.5">ANNUAL OUTPUT</text>
     <g transform="translate(232, 48)">
       <circle cx="0" cy="0" r="20" stroke="#1E1E22" stroke-width="3.5" />
-      <circle cx="0" cy="0" r="20" stroke="#B99A63" stroke-width="3.5" stroke-dasharray="74.4 126" transform="rotate(-90)" />
+      <circle cx="0" cy="0" r="20" stroke="#B99A63" stroke-width="3.5" stroke-dasharray="74.6 126" transform="rotate(-90)" />
     </g>
   </g>
 
   <!-- Card 2 -->
   <g transform="translate(328, 72)">
     <polygon points="10,0 264,0 274,10 274,84 264,94 10,94 0,84 0,10" fill="url(#bm-card)" stroke="#242426" />
-    <text x="20" y="25" fill="#777B80" class="mono-xs">ACTIVE DAYS (1Y)</text>
-    <text x="20" y="64" class="metric-num">57D</text>
-    <text x="20" y="82" fill="#B9B9B9" class="mono-xs" font-size="8.5">DAYS WITH CODE</text>
+    <text x="20" y="25" fill="#777B80" class="mono-xs">COMMITS (1Y)</text>
+    <text x="20" y="64" class="metric-num">279</text>
+    <text x="20" y="82" fill="#B9B9B9" class="mono-xs" font-size="8.5">VERIFIED GRAPHQL</text>
     <g transform="translate(232, 48)">
       <circle cx="0" cy="0" r="20" stroke="#1E1E22" stroke-width="3.5" />
       <circle cx="0" cy="0" r="20" stroke="#3178C6" stroke-width="3.5" stroke-dasharray="47.7 126" transform="rotate(-90)" />
@@ -75,20 +75,20 @@
   <g transform="translate(620, 72)">
     <polygon points="10,0 264,0 274,10 274,84 264,94 10,94 0,84 0,10" fill="url(#bm-card)" stroke="#242426" />
     <text x="20" y="25" fill="#777B80" class="mono-xs">PUBLIC REPOSITORIES</text>
-    <text x="20" y="64" class="metric-num">20</text>
+    <text x="20" y="64" class="metric-num">17</text>
     <text x="20" y="82" fill="#B9B9B9" class="mono-xs" font-size="8.5">SHIPPED SYSTEMS</text>
     <g transform="translate(232, 48)">
       <circle cx="0" cy="0" r="20" stroke="#1E1E22" stroke-width="3.5" />
-      <circle cx="0" cy="0" r="20" stroke="#EEEEEE" stroke-width="3.5" stroke-dasharray="83.7 126" transform="rotate(-90)" />
+      <circle cx="0" cy="0" r="20" stroke="#EEEEEE" stroke-width="3.5" stroke-dasharray="71.2 126" transform="rotate(-90)" />
     </g>
   </g>
 
   <!-- Card 4 -->
   <g transform="translate(912, 72)">
     <polygon points="10,0 242,0 252,10 252,84 242,94 10,94 0,84 0,10" fill="url(#bm-card)" stroke="#242426" />
-    <text x="20" y="25" fill="#B99A63" class="mono-xs">STREAK (CUR / MAX)</text>
-    <text x="20" y="64" class="metric-num" font-size="28">2D / 4D</text>
-    <text x="20" y="82" fill="#777B80" class="mono-xs" font-size="8.5">CONSECUTIVE DAYS</text>
+    <text x="20" y="25" fill="#B99A63" class="mono-xs">PULL REQUESTS</text>
+    <text x="20" y="64" class="metric-num" font-size="28">1</text>
+    <text x="20" y="82" fill="#777B80" class="mono-xs" font-size="8.5">ISSUES: 0</text>
     <g transform="translate(216, 48)">
       <circle cx="0" cy="0" r="18" stroke="#1E1E22" stroke-width="3.5" />
       <circle cx="0" cy="0" r="18" stroke="#2DD4BF" stroke-width="3.5" stroke-dasharray="35.9 126" transform="rotate(-90)" />
@@ -105,6 +105,6 @@
 
   <!-- Official Brand Color Language Distribution -->
   <text x="816" y="192" fill="#B9B9B9" class="mono-xs">LANGUAGE DISTRIBUTION</text>
-  <rect x="816.0" y="210" width="212.3" height="7" rx="1" fill="#3178C6" /><rect x="1028.3" y="210" width="59.2" height="7" rx="1" fill="#E34F26" /><rect x="1087.4" y="210" width="38.3" height="7" rx="1" fill="#3776AB" /><rect x="1125.7" y="210" width="38.3" height="7" rx="1" fill="#F7DF1E" />
-  <rect x="816" y="233" width="9" height="9" rx="1.5" fill="#3178C6" /><text x="833" y="242" fill="#EEEEEE" class="mono-sm">TypeScript</text><text x="1164" y="242" fill="#3178C6" class="mono-sm" text-anchor="end">61%</text><rect x="816" y="257" width="9" height="9" rx="1.5" fill="#E34F26" /><text x="833" y="266" fill="#EEEEEE" class="mono-sm">HTML</text><text x="1164" y="266" fill="#E34F26" class="mono-sm" text-anchor="end">17%</text><rect x="816" y="281" width="9" height="9" rx="1.5" fill="#3776AB" /><text x="833" y="290" fill="#EEEEEE" class="mono-sm">Python</text><text x="1164" y="290" fill="#3776AB" class="mono-sm" text-anchor="end">11%</text><rect x="816" y="305" width="9" height="9" rx="1.5" fill="#F7DF1E" /><text x="833" y="314" fill="#EEEEEE" class="mono-sm">JavaScript</text><text x="1164" y="314" fill="#F7DF1E" class="mono-sm" text-anchor="end">11%</text>
+  <rect x="816.0" y="210" width="215.8" height="7" rx="1" fill="#3178C6" /><rect x="1031.8" y="210" width="66.1" height="7" rx="1" fill="#E34F26" /><rect x="1097.9" y="210" width="41.8" height="7" rx="1" fill="#F7DF1E" /><rect x="1139.6" y="210" width="24.4" height="7" rx="1" fill="#3776AB" />
+  <rect x="816" y="233" width="9" height="9" rx="1.5" fill="#3178C6" /><text x="833" y="242" fill="#EEEEEE" class="mono-sm">TypeScript</text><text x="1164" y="242" fill="#3178C6" class="mono-sm" text-anchor="end">62%</text><rect x="816" y="257" width="9" height="9" rx="1.5" fill="#E34F26" /><text x="833" y="266" fill="#EEEEEE" class="mono-sm">HTML</text><text x="1164" y="266" fill="#E34F26" class="mono-sm" text-anchor="end">19%</text><rect x="816" y="281" width="9" height="9" rx="1.5" fill="#F7DF1E" /><text x="833" y="290" fill="#EEEEEE" class="mono-sm">JavaScript</text><text x="1164" y="290" fill="#F7DF1E" class="mono-sm" text-anchor="end">12%</text><rect x="816" y="305" width="9" height="9" rx="1.5" fill="#3776AB" /><text x="833" y="314" fill="#EEEEEE" class="mono-sm">Python</text><text x="1164" y="314" fill="#3776AB" class="mono-sm" text-anchor="end">6%</text>
 </svg>
