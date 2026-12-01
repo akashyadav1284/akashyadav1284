@@ -1,22 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" width="100%" height="130" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="100%" height="170" fill="none">
   <defs>
     <linearGradient id="bm-f-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#080808" />
-      <stop offset="100%" stop-color="#030303" />
+      <stop offset="0%" stop-color="#0B0B0D" />
+      <stop offset="50%" stop-color="#060607" />
+      <stop offset="100%" stop-color="#040405" />
     </linearGradient>
     <linearGradient id="bm-f-gold" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#191919" stop-opacity="0" />
-      <stop offset="50%" stop-color="#B99A63" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#B99A63" stop-opacity="0.9" />
       <stop offset="100%" stop-color="#191919" stop-opacity="0" />
     </linearGradient>
+    <linearGradient id="bm-f-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EEEEEE" stop-opacity="0" />
+      <stop offset="50%" stop-color="#B99A63" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#EEEEEE" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="bm-f-clip">
+      <polygon points="22,8 1178,8 1192,22 1192,148 1178,162 22,162 8,148 8,22" />
+    </clipPath>
     <style>
-      .f-t { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.44em; fill: #EEEEEE; }
+      @keyframes f-sweep {
+        0% { transform: translateX(-800px) skewX(-20deg); }
+        50%, 100% { transform: translateX(1300px) skewX(-20deg); }
+      }
+      @keyframes dot-breathe {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      .f-beam { animation: f-sweep 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .f-dot { animation: dot-breathe 2.6s ease-in-out infinite; }
+      .f-t { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.44em; fill: #EEEEEE; }
       .f-s { font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 9.5px; letter-spacing: 0.24em; fill: #77797D; }
+      .f-g { font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 9.5px; letter-spacing: 0.22em; fill: #B99A63; }
     </style>
   </defs>
-  <rect width="1200" height="130" fill="#030303" />
-  <polygon points="20,6 1180,6 1194,20 1194,110 1180,124 20,124 6,110 6,20" fill="url(#bm-f-bg)" stroke="#1E1E1E" stroke-width="1" />
-  <line x1="220" y1="6" x2="980" y2="6" stroke="url(#bm-f-gold)" stroke-width="1" />
-  <text x="600" y="60" class="f-t" text-anchor="middle">AKASH YADAV</text>
-  <text x="600" y="84" class="f-s" text-anchor="middle">BLACK MATTER // DIGITAL ARCHITECTURE</text>
+
+  <rect width="1200" height="170" fill="#030303" />
+  <g clip-path="url(#bm-f-clip)">
+    <polygon points="22,8 1178,8 1192,22 1192,148 1178,162 22,162 8,148 8,22" fill="url(#bm-f-bg)" />
+    <rect x="0" y="0" width="320" height="170" fill="url(#bm-f-sheen)" class="f-beam" />
+  </g>
+  <polygon points="22,8 1178,8 1192,22 1192,148 1178,162 22,162 8,148 8,22" fill="none" stroke="#242427" stroke-width="1.2" />
+  <line x1="200" y1="8.5" x2="1000" y2="8.5" stroke="url(#bm-f-gold)" stroke-width="1.4" />
+  <path d="M 8 40 L 8 22 L 22 8 L 40 8" stroke="#B99A63" stroke-width="1.3" />
+  <path d="M 1160 162 L 1178 162 L 1192 148 L 1192 130" stroke="#B99A63" stroke-width="1.3" />
+
+  <!-- Subtle Harmonic Horizon Bars -->
+  <g transform="translate(600, 122)" opacity="0.35">
+    <rect x="-120" y="0" width="3" height="10" fill="#77797D" />
+    <rect x="-100" y="-4" width="3" height="14" fill="#B9B9B9" />
+    <rect x="-80" y="-8" width="3" height="18" fill="#B99A63" />
+    <rect x="-60" y="-2" width="3" height="12" fill="#77797D" />
+    <rect x="-40" y="-12" width="3" height="22" fill="#B99A63" />
+    <rect x="-20" y="-6" width="3" height="16" fill="#EEEEEE" />
+    <rect x="0" y="-14" width="3" height="24" fill="#B99A63" />
+    <rect x="20" y="-6" width="3" height="16" fill="#EEEEEE" />
+    <rect x="40" y="-12" width="3" height="22" fill="#B99A63" />
+    <rect x="60" y="-2" width="3" height="12" fill="#77797D" />
+    <rect x="80" y="-8" width="3" height="18" fill="#B99A63" />
+    <rect x="100" y="-4" width="3" height="14" fill="#B9B9B9" />
+    <rect x="120" y="0" width="3" height="10" fill="#77797D" />
+  </g>
+
+  <text x="600" y="64" class="f-t" text-anchor="middle">AKASH YADAV</text>
+  <text x="600" y="88" class="f-s" text-anchor="middle">BLACK MATTER // DIGITAL ARCHITECTURE</text>
+
+  <g transform="translate(38, 138)">
+    <circle cx="4" cy="-3" r="3" fill="#B99A63" class="f-dot" />
+    <text x="16" y="0" class="f-g">AVAILABLE FOR BUILDING</text>
+  </g>
+  <text x="1162" y="138" class="f-s" text-anchor="end">GITHUB.COM/AKASHYADAV1284</text>
 </svg>

@@ -100,6 +100,8 @@
 <br />
 
 <div align="center">
+  <sub><code>CONTRIBUTION SNAKE // AUTOMATED STREAM</code></sub>
+  <br />
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akashyadav1284/akashyadav1284/output/github-contribution-grid-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/akashyadav1284/akashyadav1284/output/github-contribution-grid-snake.svg" />
