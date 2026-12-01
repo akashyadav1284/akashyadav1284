@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import CommitBreakoutGame from "./CommitBreakoutGame";
 import GlitchText from "./GlitchText";
 import ObsidianSurface from "./ObsidianSurface";
 
@@ -69,6 +70,16 @@ function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: strin
     </span>
   );
 }
+
+const LANG_COLOR_MAP: Record<string, string> = {
+  TypeScript: "#3178C6",
+  JavaScript: "#F7DF1E",
+  Python: "#3776AB",
+  HTML: "#E34F26",
+  CSS: "#264DE4",
+  "C++": "#00599C",
+  C: "#A8B9CC",
+};
 
 const HEATMAP_PALETTE = [
   "bg-[#121212]",
@@ -249,18 +260,21 @@ export default function GitHubTelemetry() {
                       </span>
                     </div>
 
-                    {/* Segmented Interactive Bar */}
+                    {/* Segmented Interactive Bar with Official Brand Colors */}
                     <div className="mt-4 flex h-2.5 w-full overflow-hidden bg-[#141414]">
-                      {(data.languages ?? []).map((lang, i) => {
-                        const colors = ["bg-[#EEEEEE]", "bg-[#B99A63]", "bg-[#B9B9B9]", "bg-[#5A5A5A]"];
+                      {(data.languages ?? []).map((lang) => {
+                        const hex = LANG_COLOR_MAP[lang.name] || "#B99A63";
                         return (
                           <div
                             key={lang.name}
                             onMouseEnter={() => setHoveredLang(lang)}
                             onMouseLeave={() => setHoveredLang(null)}
-                            style={{ width: `${lang.percentage}%` }}
-                            className={`h-full cursor-pointer transition-opacity hover:opacity-100 ${colors[i % colors.length]
-                              } ${hoveredLang && hoveredLang.name !== lang.name ? "opacity-40" : "opacity-95"}`}
+                            style={{ width: `${lang.percentage}%`, backgroundColor: hex }}
+                            className={`h-full cursor-pointer transition-opacity hover:opacity-100 ${
+                              hoveredLang && hoveredLang.name !== lang.name
+                                ? "opacity-35"
+                                : "opacity-95"
+                            }`}
                           />
                         );
                       })}
@@ -334,6 +348,13 @@ export default function GitHubTelemetry() {
                     </AnimatePresence>
                   </div>
                 </div>
+
+                {/* Playable Commit Breakout Language Reactor Game */}
+                <CommitBreakoutGame
+                  languages={data.languages ?? []}
+                  recentCommits={data.totalContributions ?? 296}
+                  activeDays={data.activeDays ?? 45}
+                />
               </div>
             ) : (
               <div className="space-y-4 py-8">

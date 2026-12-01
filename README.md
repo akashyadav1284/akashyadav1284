@@ -100,13 +100,11 @@
 <br />
 
 <div align="center">
-  <sub><code>CONTRIBUTION SNAKE // AUTOMATED STREAM</code></sub>
+  <a href="https://portfolio-akash-rho.vercel.app/#telemetry">
+    <img src="assets/commit-arena.svg" alt="Commit Breakout — Interactive Language Reactor Arena" width="100%" />
+  </a>
   <br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akashyadav1284/akashyadav1284/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/akashyadav1284/akashyadav1284/output/github-contribution-grid-snake.svg" />
-    <img src="assets/github-contribution-grid-snake-dark.svg" alt="Contribution Stream" width="100%" />
-  </picture>
+  <sub><a href="https://portfolio-akash-rho.vercel.app/#telemetry"><b>PLAY INTERACTIVE CANVAS VERSION IN PORTFOLIO ↗</b></a></sub>
 </div>
 
 <br />
