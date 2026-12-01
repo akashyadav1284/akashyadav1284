@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian-black: #050505;
+  --color-obsidian-surface: #0a0a0a;
+  --color-obsidian-graphite: #151515;
+  --color-titanium: #bfc1c3;
+  --color-platinum: #f4f4f4;
+  --color-champagne: #c6a56b;
+  --color-bronze: #806c4b;
+  --color-steel: #777b80;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #f4f4f4;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background-color: #050505;
+    color: #f4f4f4;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(198, 165, 107, 0.25);
+    color: #f4f4f4;
+  }
+
+  @media (pointer: fine) {
+    body.custom-cursor-active * {
+      cursor: none !important;
+    }
+  }
+}
+
+/* Precision Chamfered Geometry */
+.chamfer-card {
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 18px
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    10px 0%,
+    calc(100% - 10px) 0%,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0% calc(100% - 10px),
+    0% 10px
+  );
+}
+
+.chamfer-lg {
+  clip-path: polygon(
+    28px 0%,
+    calc(100% - 28px) 0%,
+    100% 28px,
+    100% calc(100% - 28px),
+    calc(100% - 28px) 100%,
+    28px 100%,
+    0% calc(100% - 28px),
+    0% 28px
+  );
+}
+
+/* Subtle Architectural Grid */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(191, 193, 195, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(191, 193, 195, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Selective Glitch Animation (used briefly on transitions only) */
+@keyframes obsidian-glitch {
+  0% {
+    clip-path: inset(18% 0 68% 0);
+    transform: translate(-2px, 0);
+  }
+  25% {
+    clip-path: inset(58% 0 14% 0);
+    transform: translate(2px, 0);
+  }
+  50% {
+    clip-path: inset(32% 0 42% 0);
+    transform: translate(-1px, 0);
+  }
+  75% {
+    clip-path: inset(76% 0 8% 0);
+    transform: translate(1px, 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0);
+  }
+}
+
+.glitch-pulse {
+  animation: obsidian-glitch 320ms steps(2, end) 1;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

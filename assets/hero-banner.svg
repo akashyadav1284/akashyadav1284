@@ -1,295 +1,198 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%" fill="none">
   <defs>
-    <!-- Background Gradients -->
-    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#04060A" />
-      <stop offset="50%" stop-color="#080D1A" />
-      <stop offset="100%" stop-color="#050711" />
+    <!-- Absolute Black & Obsidian Surface Gradients -->
+    <linearGradient id="obsidian-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505" />
+      <stop offset="55%" stop-color="#0A0A0A" />
+      <stop offset="100%" stop-color="#050505" />
     </linearGradient>
 
-    <!-- Neon Cyan & Violet Glow Filter -->
-    <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
-    <filter id="glow-violet" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="8" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
-    <filter id="glow-intense" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="12" result="blur1" />
-      <feGaussianBlur stdDeviation="4" result="blur2" />
-      <feMerge>
-        <feMergeNode in="blur1" />
-        <feMergeNode in="blur2" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
-    <!-- Linear Gradients for Typography & Accents -->
-    <linearGradient id="cyber-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00E5FF" />
-      <stop offset="50%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#8B5CF6" />
+    <!-- Machined Titanium / Platinum Bevel Stroke -->
+    <linearGradient id="titanium-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BFC1C3" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#777B80" stop-opacity="0.15" />
+      <stop offset="65%" stop-color="#C6A56B" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#777B80" stop-opacity="0.1" />
     </linearGradient>
 
-    <linearGradient id="violet-cyan-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A855F7" />
-      <stop offset="100%" stop-color="#00E5FF" />
+    <!-- Platinum White to Titanium Metallic Text Fill -->
+    <linearGradient id="platinum-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F4F4F4" />
+      <stop offset="65%" stop-color="#E2E3E5" />
+      <stop offset="100%" stop-color="#9A9D9F" />
     </linearGradient>
 
-    <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0" />
-      <stop offset="20%" stop-color="#00E5FF" stop-opacity="0.8" />
-      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="1" />
-      <stop offset="80%" stop-color="#00E5FF" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    <!-- Restrained Champagne Gold Accent -->
+    <linearGradient id="champagne-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#806C4B" stop-opacity="0" />
+      <stop offset="20%" stop-color="#C6A56B" stop-opacity="0.85" />
+      <stop offset="80%" stop-color="#C6A56B" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#806C4B" stop-opacity="0" />
     </linearGradient>
 
-    <!-- Circuit Pattern -->
-    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="40" y2="0" stroke="#00E5FF" stroke-opacity="0.04" stroke-width="1" />
-      <line x1="0" y1="0" x2="0" y2="40" stroke="#00E5FF" stroke-opacity="0.04" stroke-width="1" />
-      <circle cx="0" cy="0" r="1" fill="#00E5FF" fill-opacity="0.2" />
+    <!-- Specular Sheen Sweep -->
+    <linearGradient id="sheen-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F4F4F4" stop-opacity="0" />
+      <stop offset="45%" stop-color="#F4F4F4" stop-opacity="0.04" />
+      <stop offset="50%" stop-color="#C6A56B" stop-opacity="0.09" />
+      <stop offset="55%" stop-color="#F4F4F4" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#F4F4F4" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Subtle Ambient Architectural Radial Light -->
+    <radialGradient id="top-reflection" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#BFC1C3" stop-opacity="0.09" />
+      <stop offset="60%" stop-color="#151515" stop-opacity="0.02" />
+      <stop offset="100%" stop-color="#050505" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Precision Swiss Grid -->
+    <pattern id="arch-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#BFC1C3" stroke-opacity="0.035" stroke-width="0.75" />
     </pattern>
 
-    <!-- Keyframe Styles -->
+    <clipPath id="chamfer-clip">
+      <polygon points="36,16 1164,16 1184,36 1184,384 1164,404 36,404 16,384 16,36" />
+    </clipPath>
+
     <style>
-      @keyframes scanline {
-        0% { transform: translateY(0); opacity: 0; }
-        50% { opacity: 0.8; }
-        100% { transform: translateY(400px); opacity: 0; }
+      @keyframes sheen-pass {
+        0% { transform: translateX(-1100px) skewX(-22deg); }
+        45%, 100% { transform: translateX(1300px) skewX(-22deg); }
       }
-      @keyframes pulse-cyan {
-        0%, 100% { opacity: 0.3; transform: scale(1); }
-        50% { opacity: 0.9; transform: scale(1.15); }
+      @keyframes line-draw {
+        0% { stroke-dashoffset: 1200; opacity: 0.2; }
+        100% { stroke-dashoffset: 0; opacity: 1; }
       }
-      @keyframes pulse-violet {
-        0%, 100% { opacity: 0.4; transform: scale(1); }
-        50% { opacity: 1; transform: scale(1.2); }
+      @keyframes letter-rise {
+        0% { opacity: 0; transform: translateY(14px); }
+        100% { opacity: 1; transform: translateY(0); }
       }
-      @keyframes float-p {
-        0% { transform: translateY(0px) translateX(0px); opacity: 0.2; }
-        50% { transform: translateY(-15px) translateX(8px); opacity: 0.8; }
-        100% { transform: translateY(0px) translateX(0px); opacity: 0.2; }
+      @keyframes fade-in {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
       }
-      @keyframes dash {
-        0% { stroke-dashoffset: 600; }
-        100% { stroke-dashoffset: 0; }
-      }
-      @keyframes glow-shift {
-        0%, 100% { filter: drop-shadow(0 0 12px rgba(0,229,255,0.6)); }
-        50% { filter: drop-shadow(0 0 20px rgba(139,92,246,0.8)); }
-      }
-      @keyframes laser-sweep {
-        0% { transform: translateX(-1200px); }
-        100% { transform: translateX(1200px); }
+      @keyframes status-breathe {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
       }
 
-      .title-glow {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', sans-serif;
-        font-weight: 900;
+      .sheen {
+        animation: sheen-pass 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .frame-trace {
+        stroke-dasharray: 1200;
+        animation: line-draw 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .hero-letter {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+        font-weight: 800;
+        font-size: 98px;
+        letter-spacing: 0.16em;
+        opacity: 0;
+        animation: letter-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .l1 { animation-delay: 0.25s; }
+      .l2 { animation-delay: 0.37s; }
+      .l3 { animation-delay: 0.49s; }
+      .l4 { animation-delay: 0.61s; }
+      .l5 { animation-delay: 0.73s; }
+
+      .surname {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+        font-weight: 300;
+        font-size: 26px;
+        letter-spacing: 0.68em;
+        opacity: 0;
+        animation: fade-in 1s ease-out 0.95s forwards;
+      }
+      .role-title {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+        font-weight: 500;
+        font-size: 13px;
+        letter-spacing: 0.34em;
+        opacity: 0;
+        animation: fade-in 1s ease-out 1.2s forwards;
+      }
+      .mono-meta {
+        font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+        font-size: 10.5px;
         letter-spacing: 0.22em;
-        animation: glow-shift 6s ease-in-out infinite;
       }
-      .hud-text {
-        font-family: 'SF Mono', 'Fira Code', 'Roboto Mono', Menlo, Monaco, Consolas, monospace;
-        font-size: 11px;
-        letter-spacing: 0.18em;
+      .status-dot {
+        animation: status-breathe 3s ease-in-out infinite;
       }
-      .tech-badge {
-        font-family: 'SF Mono', 'Fira Code', 'Roboto Mono', Menlo, Monaco, Consolas, monospace;
-        font-size: 10px;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-      }
-      .laser-line {
-        animation: laser-sweep 4s linear infinite;
-      }
-      .node-pulse-1 { animation: pulse-cyan 3s ease-in-out infinite; transform-origin: 220px 140px; }
-      .node-pulse-2 { animation: pulse-violet 4s ease-in-out infinite; transform-origin: 980px 240px; }
-      .node-pulse-3 { animation: pulse-cyan 3.5s ease-in-out infinite; transform-origin: 150px 280px; }
-      .node-pulse-4 { animation: pulse-violet 4.5s ease-in-out infinite; transform-origin: 1050px 120px; }
-      .float-1 { animation: float-p 5s ease-in-out infinite; }
-      .float-2 { animation: float-p 7s ease-in-out infinite 1s; }
-      .float-3 { animation: float-p 6s ease-in-out infinite 2s; }
-      .synapse-line { stroke-dasharray: 8, 4; animation: dash 20s linear infinite; }
     </style>
   </defs>
 
-  <!-- Background Rect -->
-  <rect width="1200" height="400" rx="16" fill="url(#bg-grad)" />
+  <!-- Absolute Black Foundation -->
+  <rect width="1200" height="420" fill="#050505" />
 
-  <!-- Digital Grid Overlay -->
-  <rect width="1200" height="400" rx="16" fill="url(#grid-pattern)" />
+  <!-- Architectural Grid -->
+  <rect width="1200" height="420" fill="url(#arch-grid)" />
 
-  <!-- Ambient Radiant Glow Orbs -->
-  <ellipse cx="250" cy="200" rx="280" ry="160" fill="#00E5FF" fill-opacity="0.06" filter="url(#glow-cyan)" />
-  <ellipse cx="950" cy="200" rx="280" ry="160" fill="#8B5CF6" fill-opacity="0.06" filter="url(#glow-violet)" />
-  <ellipse cx="600" cy="180" rx="220" ry="90" fill="#00E5FF" fill-opacity="0.04" filter="url(#glow-intense)" />
+  <!-- Machined Obsidian Inner Monolith with Chamfered Corners -->
+  <g clip-path="url(#chamfer-clip)">
+    <polygon points="36,16 1164,16 1184,36 1184,384 1164,404 36,404 16,384 16,36" fill="url(#obsidian-base)" />
+    <ellipse cx="600" cy="10" rx="520" ry="180" fill="url(#top-reflection)" />
 
-  <!-- Tech Frame Borders & Corners -->
-  <rect x="18" y="18" width="1164" height="364" rx="12" fill="none" stroke="#00E5FF" stroke-opacity="0.18" stroke-width="1" />
-  
-  <!-- Outer Corner Brackets -->
-  <path d="M 18 45 L 18 18 L 45 18" fill="none" stroke="#00E5FF" stroke-width="2.5" />
-  <path d="M 1155 18 L 1182 18 L 1182 45" fill="none" stroke="#8B5CF6" stroke-width="2.5" />
-  <path d="M 18 355 L 18 382 L 45 382" fill="none" stroke="#8B5CF6" stroke-width="2.5" />
-  <path d="M 1155 382 L 1182 382 L 1182 355" fill="none" stroke="#00E5FF" stroke-width="2.5" />
-
-  <!-- Top Laser Scanner Track -->
-  <line x1="45" y1="18" x2="1155" y2="18" stroke="url(#line-grad)" stroke-width="1.5" />
-  <line x1="45" y1="382" x2="1155" y2="382" stroke="url(#line-grad)" stroke-width="1.5" />
-
-  <!-- TOP HUD BAR -->
-  <g transform="translate(40, 42)">
-    <!-- System Online Indicator -->
-    <circle cx="6" cy="6" r="4" fill="#00E5FF">
-      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
-    </circle>
-    <circle cx="6" cy="6" r="8" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.6">
-      <animate attributeName="r" values="4;10;4" dur="2s" repeatCount="indefinite" />
-      <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite" />
-    </circle>
-    <text x="22" y="10" fill="#00E5FF" class="hud-text" font-weight="600">SYS.ONLINE // NEURAL_ARCHITECT V2.8</text>
-    <text x="320" y="10" fill="#64748B" class="hud-text">CLEARANCE: OMEGA</text>
-    <rect x="470" y="2" width="60" height="12" rx="2" fill="#00E5FF" fill-opacity="0.1" stroke="#00E5FF" stroke-opacity="0.4" stroke-width="0.8" />
-    <text x="500" y="11" fill="#00E5FF" class="hud-text" font-size="8" text-anchor="middle">ACTIVE</text>
+    <!-- Traveling Metallic Light Reflection -->
+    <rect x="0" y="0" width="380" height="420" fill="url(#sheen-beam)" class="sheen" />
   </g>
 
-  <!-- TOP RIGHT TELEMETRY -->
-  <g transform="translate(840, 42)">
-    <text x="320" y="10" fill="#94A3B8" class="hud-text" text-anchor="end">LOC: 28.36°N, 76.13°E</text>
-    <circle cx="160" cy="6" r="3" fill="#8B5CF6">
-      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.5s" repeatCount="indefinite" />
-    </circle>
-    <text x="145" y="10" fill="#A855F7" class="hud-text" text-anchor="end">SYNC: 100%</text>
+  <!-- Layered Metallic Chamfered Frame -->
+  <polygon points="36,16 1164,16 1184,36 1184,384 1164,404 36,404 16,384 16,36"
+           fill="none" stroke="url(#titanium-stroke)" stroke-width="1.2" class="frame-trace" />
+  <polygon points="44,28 1156,28 1172,44 1172,376 1156,392 44,392 28,376 28,44"
+           fill="none" stroke="#1E1E1E" stroke-width="0.9" />
+
+  <!-- Corner Precision Chamfer Accents in Champagne Gold -->
+  <path d="M 16 58 L 16 36 L 36 16 L 58 16" stroke="#C6A56B" stroke-width="1.4" stroke-opacity="0.7" />
+  <path d="M 1142 16 L 1164 16 L 1184 36 L 1184 58" stroke="#C6A56B" stroke-width="1.4" stroke-opacity="0.7" />
+  <path d="M 16 362 L 16 384 L 36 404 L 58 404" stroke="#806C4B" stroke-width="1.4" stroke-opacity="0.6" />
+  <path d="M 1142 404 L 1164 404 L 1184 384 L 1184 362" stroke="#806C4B" stroke-width="1.4" stroke-opacity="0.6" />
+
+  <!-- Top Telemetry Hairline Bar -->
+  <g transform="translate(56, 56)">
+    <text x="0" y="0" fill="#777B80" class="mono-meta">SYS.ID // AKASHYADAV1284</text>
+    <text x="1088" y="0" fill="#777B80" class="mono-meta" text-anchor="end">OBSIDIAN ARCHITECTURE — REV.02</text>
+  </g>
+  <line x1="56" y1="70" x2="1144" y2="70" stroke="#1F1F1F" stroke-width="1" />
+
+  <!-- Subtle Geometric Depth Plane (Left & Right Architectural Reticles) -->
+  <g opacity="0.22" stroke="#777B80" stroke-width="0.8">
+    <line x1="120" y1="120" x2="120" y2="300" />
+    <line x1="1080" y1="120" x2="1080" y2="300" />
+    <line x1="104" y1="210" x2="136" y2="210" stroke="#C6A56B" />
+    <line x1="1064" y1="210" x2="1096" y2="210" stroke="#C6A56B" />
   </g>
 
-  <!-- NEURAL CONSTELLATION (Left Side Network) -->
-  <g opacity="0.65">
-    <!-- Synaptic Lines -->
-    <line x1="80" y1="120" x2="160" y2="80" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.3" class="synapse-line" />
-    <line x1="160" y1="80" x2="220" y2="140" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.4" />
-    <line x1="220" y1="140" x2="150" y2="220" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3" class="synapse-line" />
-    <line x1="150" y1="220" x2="100" y2="280" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.4" />
-    <line x1="100" y1="280" x2="200" y2="310" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3" />
-    <line x1="220" y1="140" x2="310" y2="180" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.2" class="synapse-line" />
+  <!-- Primary Typography Centerpiece: AKASH -->
+  <g transform="translate(600, 212)" text-anchor="middle">
+    <!-- Character-by-character AKASH Reveal -->
+    <text x="-212" y="0" fill="url(#platinum-metal)" class="hero-letter l1">A</text>
+    <text x="-106" y="0" fill="url(#platinum-metal)" class="hero-letter l2">K</text>
+    <text x="0" y="0" fill="url(#platinum-metal)" class="hero-letter l3">A</text>
+    <text x="106" y="0" fill="url(#platinum-metal)" class="hero-letter l4">S</text>
+    <text x="212" y="0" fill="url(#platinum-metal)" class="hero-letter l5">H</text>
 
-    <!-- Nodes -->
-    <circle cx="80" cy="120" r="3" fill="#00E5FF" opacity="0.6" />
-    <circle cx="160" cy="80" r="4" fill="#00E5FF" opacity="0.8" />
-    <circle cx="220" cy="140" r="6" fill="#00E5FF" class="node-pulse-1" filter="url(#glow-cyan)" />
-    <circle cx="150" cy="220" r="4" fill="#8B5CF6" opacity="0.8" />
-    <circle cx="100" cy="280" r="5" fill="#00E5FF" class="node-pulse-3" filter="url(#glow-cyan)" />
-    <circle cx="200" cy="310" r="3" fill="#8B5CF6" opacity="0.6" />
-    <circle cx="310" cy="180" r="2.5" fill="#00E5FF" opacity="0.5" />
-  </g>
+    <!-- YADAV Subtitle -->
+    <text x="8" y="42" fill="#BFC1C3" class="surname">YADAV</text>
 
-  <!-- NEURAL CONSTELLATION (Right Side Network) -->
-  <g opacity="0.65">
-    <line x1="1120" y1="120" x2="1050" y2="80" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.3" class="synapse-line" />
-    <line x1="1050" y1="80" x2="980" y2="140" stroke="#8B5CF6" stroke-width="1.2" stroke-opacity="0.4" />
-    <line x1="980" y1="140" x2="1040" y2="220" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.3" class="synapse-line" />
-    <line x1="1040" y1="220" x2="1100" y2="280" stroke="#8B5CF6" stroke-width="1.2" stroke-opacity="0.4" />
-    <line x1="1100" y1="280" x2="1000" y2="310" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.3" />
-    <line x1="980" y1="140" x2="890" y2="180" stroke="#8B5CF6" stroke-width="1" stroke-opacity="0.2" class="synapse-line" />
+    <!-- Champagne Gold Hairline Separator -->
+    <line x1="-240" y1="64" x2="240" y2="64" stroke="url(#champagne-rule)" stroke-width="1" />
 
-    <circle cx="1120" cy="120" r="3" fill="#8B5CF6" opacity="0.6" />
-    <circle cx="1050" cy="80" r="5" fill="#8B5CF6" class="node-pulse-4" filter="url(#glow-violet)" />
-    <circle cx="980" cy="140" r="6" fill="#8B5CF6" class="node-pulse-2" filter="url(#glow-violet)" />
-    <circle cx="1040" cy="220" r="4" fill="#00E5FF" opacity="0.8" />
-    <circle cx="1100" cy="280" r="3" fill="#8B5CF6" opacity="0.6" />
-    <circle cx="1000" cy="310" r="4" fill="#00E5FF" opacity="0.7" />
-    <circle cx="890" cy="180" r="2.5" fill="#8B5CF6" opacity="0.5" />
-  </g>
-
-  <!-- FLOATING DATA PARTICLES -->
-  <circle cx="420" cy="110" r="1.5" fill="#00E5FF" class="float-1" />
-  <circle cx="780" cy="130" r="2" fill="#8B5CF6" class="float-2" />
-  <circle cx="340" cy="290" r="1.8" fill="#38BDF8" class="float-3" />
-  <circle cx="860" cy="270" r="1.5" fill="#C084FC" class="float-1" />
-  <circle cx="600" cy="80" r="2" fill="#00E5FF" class="float-2" />
-
-  <!-- MAIN CENTER STAGE IDENTITY -->
-  <g transform="translate(600, 195)" text-anchor="middle">
-    <!-- Cyber Bracket Decorators -->
-    <path d="M -360 -70 L -400 -70 L -400 30 L -360 30" fill="none" stroke="#00E5FF" stroke-width="1.5" opacity="0.5" />
-    <path d="M 360 -70 L 400 -70 L 400 30 L 360 30" fill="none" stroke="#8B5CF6" stroke-width="1.5" opacity="0.5" />
-    <line x1="-395" y1="-20" x2="-385" y2="-20" stroke="#00E5FF" stroke-width="2" opacity="0.8" />
-    <line x1="385" y1="-20" x2="395" y2="-20" stroke="#8B5CF6" stroke-width="2" opacity="0.8" />
-
-    <!-- Sub-tagline Prefix -->
-    <text x="0" y="-72" fill="#00E5FF" class="hud-text" font-weight="700" letter-spacing="0.35em" opacity="0.9">
-      &lt; PROTOCOL: NEURAL ARCHITECT /&gt;
-    </text>
-
-    <!-- MAIN NAME DISPLAY -->
-    <text x="0" y="0" fill="url(#cyber-grad)" font-size="62" class="title-glow">
-      AKASH YADAV
-    </text>
-
-    <!-- Accent Underline with glowing node -->
-    <line x1="-280" y1="20" x2="280" y2="20" stroke="url(#line-grad)" stroke-width="2" />
-    <polygon points="0,17 4,20 0,23 -4,20" fill="#00E5FF" filter="url(#glow-cyan)" />
-
-    <!-- SUBTITLE -->
-    <text x="0" y="52" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500" letter-spacing="0.28em">
-      FULL STACK DEVELOPER  •  AI/ML SPECIALIST  •  SOFTWARE ARCHITECT
+    <!-- Role Identity -->
+    <text x="4" y="92" fill="#777B80" class="role-title">
+      FULL STACK DEVELOPER  |  AI/ML ENGINEER  |  SOFTWARE ARCHITECT
     </text>
   </g>
 
-  <!-- BOTTOM STATUS & TECH ARSENAL PILLS -->
-  <g transform="translate(600, 325)">
-    <!-- Pill 1 -->
-    <g transform="translate(-320, 0)">
-      <rect x="-75" y="-12" width="150" height="24" rx="12" fill="#0A1124" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.5" />
-      <circle cx="-55" cy="0" r="3" fill="#00E5FF" />
-      <text x="-42" y="3.5" fill="#94A3B8" class="tech-badge">CORE // C++ &amp; DSA</text>
-    </g>
-
-    <!-- Pill 2 -->
-    <g transform="translate(-105, 0)">
-      <rect x="-85" y="-12" width="170" height="24" rx="12" fill="#0A1124" stroke="#8B5CF6" stroke-width="0.8" stroke-opacity="0.5" />
-      <circle cx="-65" cy="0" r="3" fill="#8B5CF6" />
-      <text x="-52" y="3.5" fill="#94A3B8" class="tech-badge">STACK // NEXT.JS &amp; NODE</text>
-    </g>
-
-    <!-- Pill 3 -->
-    <g transform="translate(115, 0)">
-      <rect x="-80" y="-12" width="160" height="24" rx="12" fill="#0A1124" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.5" />
-      <circle cx="-60" cy="0" r="3" fill="#00E5FF" />
-      <text x="-48" y="3.5" fill="#94A3B8" class="tech-badge">NEURAL // PYTORCH &amp; AI</text>
-    </g>
-
-    <!-- Pill 4 -->
-    <g transform="translate(325, 0)">
-      <rect x="-75" y="-12" width="150" height="24" rx="12" fill="#0A1124" stroke="#8B5CF6" stroke-width="0.8" stroke-opacity="0.5" />
-      <circle cx="-55" cy="0" r="3" fill="#8B5CF6" />
-      <text x="-42" y="3.5" fill="#94A3B8" class="tech-badge">EDGE // IOT &amp; ESP32</text>
-    </g>
-  </g>
-
-  <!-- BOTTOM ACCENT TICK MARKS -->
-  <g transform="translate(60, 368)" stroke="#64748B" stroke-opacity="0.4" stroke-width="1">
-    <line x1="0" y1="0" x2="0" y2="4" />
-    <line x1="8" y1="0" x2="8" y2="4" />
-    <line x1="16" y1="0" x2="16" y2="4" />
-    <text x="30" y="5" fill="#64748B" class="hud-text" font-size="8">ARCH.V2 // 2026</text>
-  </g>
-
-  <g transform="translate(1040, 368)" stroke="#64748B" stroke-opacity="0.4" stroke-width="1">
-    <text x="-30" y="5" fill="#64748B" class="hud-text" font-size="8" text-anchor="end">READY FOR DISPATCH</text>
-    <line x1="0" y1="0" x2="0" y2="4" />
-    <line x1="8" y1="0" x2="8" y2="4" />
-    <line x1="16" y1="0" x2="16" y2="4" />
+  <!-- Bottom Minimal Status Bar -->
+  <line x1="56" y1="354" x2="1144" y2="354" stroke="#1F1F1F" stroke-width="1" />
+  <g transform="translate(56, 378)">
+    <circle cx="5" cy="-4" r="3" fill="#C6A56B" class="status-dot" />
+    <text x="18" y="0" fill="#BFC1C3" class="mono-meta">AVAILABLE FOR BUILDING</text>
+    <text x="1088" y="0" fill="#777B80" class="mono-meta" text-anchor="end">B.TECH CSE (AI &amp; ML) • INDIA</text>
   </g>
 </svg>

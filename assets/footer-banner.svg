@@ -1,120 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="100%" height="100%" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="100%" height="150" fill="none">
   <defs>
-    <!-- Background Gradient -->
-    <linearGradient id="footer-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050711" />
-      <stop offset="50%" stop-color="#080C1E" />
-      <stop offset="100%" stop-color="#030509" />
+    <linearGradient id="f-obs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050505" />
+      <stop offset="50%" stop-color="#0A0A0A" />
+      <stop offset="100%" stop-color="#050505" />
     </linearGradient>
-
-    <!-- Wave Gradients -->
-    <linearGradient id="wave-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0" />
-      <stop offset="30%" stop-color="#00E5FF" stop-opacity="0.8" />
-      <stop offset="70%" stop-color="#8B5CF6" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    <linearGradient id="f-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F4F4F4" stop-opacity="0" />
+      <stop offset="50%" stop-color="#C6A56B" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#F4F4F4" stop-opacity="0" />
     </linearGradient>
-
-    <linearGradient id="wave-violet" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0" />
-      <stop offset="40%" stop-color="#8B5CF6" stop-opacity="0.5" />
-      <stop offset="70%" stop-color="#00E5FF" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+    <linearGradient id="f-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#777B80" stop-opacity="0" />
+      <stop offset="50%" stop-color="#C6A56B" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#777B80" stop-opacity="0" />
     </linearGradient>
-
-    <filter id="wave-glow" x="-20%" y="-50%" width="140%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
     <style>
-      @keyframes wave-shift-1 {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-600px); }
+      @keyframes f-sweep {
+        0% { transform: translateX(-900px) skewX(-20deg); }
+        50%, 100% { transform: translateX(1300px) skewX(-20deg); }
       }
-      @keyframes wave-shift-2 {
-        0% { transform: translateX(-600px); }
-        100% { transform: translateX(0); }
+      .f-beam { animation: f-sweep 8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .f-title {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: 0.42em;
+        fill: #F4F4F4;
       }
-      .wave-1 {
-        animation: wave-shift-1 12s linear infinite;
-      }
-      .wave-2 {
-        animation: wave-shift-2 16s linear infinite;
-      }
-      .footer-hud {
-        font-family: 'SF Mono', 'Fira Code', 'Roboto Mono', Menlo, Consolas, monospace;
-        font-size: 11px;
-        letter-spacing: 0.18em;
+      .f-sub {
+        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        fill: #777B80;
       }
     </style>
+    <clipPath id="f-clip">
+      <polygon points="24,8 1176,8 1192,24 1192,126 1176,142 24,142 8,126 8,24" />
+    </clipPath>
   </defs>
 
-  <!-- Container -->
-  <rect width="1200" height="180" rx="14" fill="url(#footer-bg)" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.2" />
+  <rect width="1200" height="150" fill="#050505" />
+  <g clip-path="url(#f-clip)">
+    <polygon points="24,8 1176,8 1192,24 1192,126 1176,142 24,142 8,126 8,24" fill="url(#f-obs)" />
+    <rect x="0" y="0" width="320" height="150" fill="url(#f-sheen)" class="f-beam" />
+  </g>
+  <polygon points="24,8 1176,8 1192,24 1192,126 1176,142 24,142 8,126 8,24" fill="none" stroke="#222222" stroke-width="1" />
+  <line x1="200" y1="8" x2="1000" y2="8" stroke="url(#f-gold)" stroke-width="1.2" />
 
-  <!-- Subtle Top Accent Track -->
-  <line x1="40" y1="1" x2="1160" y2="1" stroke="url(#wave-cyan)" stroke-width="1.5" />
-
-  <!-- Animated Wave 1 -->
-  <g class="wave-1" opacity="0.6" filter="url(#wave-glow)">
-    <path d="M 0 130 Q 150 90, 300 130 T 600 130 T 900 130 T 1200 130 T 1500 130 T 1800 130" fill="none" stroke="url(#wave-cyan)" stroke-width="1.8" />
+  <g transform="translate(600, 68)" text-anchor="middle">
+    <text x="0" y="0" class="f-title">AKASH YADAV</text>
+    <text x="0" y="28" class="f-sub">OBSIDIAN ARCHITECTURE  •  ENGINEERED FOR DEPTH &amp; PRECISION</text>
   </g>
 
-  <!-- Animated Wave 2 -->
-  <g class="wave-2" opacity="0.4" filter="url(#wave-glow)">
-    <path d="M 0 145 Q 150 170, 300 145 T 600 145 T 900 145 T 1200 145 T 1500 145 T 1800 145" fill="none" stroke="url(#wave-violet)" stroke-width="1.4" />
-  </g>
-
-  <!-- Equalizer Bars Background Graphic -->
-  <g transform="translate(600, 110)" opacity="0.25">
-    <rect x="-150" y="0" width="3" height="15" fill="#00E5FF" />
-    <rect x="-130" y="-8" width="3" height="23" fill="#00E5FF" />
-    <rect x="-110" y="-18" width="3" height="33" fill="#00E5FF" />
-    <rect x="-90" y="-5" width="3" height="20" fill="#00E5FF" />
-    <rect x="-70" y="-22" width="3" height="37" fill="#8B5CF6" />
-    <rect x="-50" y="-12" width="3" height="27" fill="#8B5CF6" />
-    <rect x="-30" y="-28" width="3" height="43" fill="#8B5CF6" />
-    <rect x="-10" y="-16" width="3" height="31" fill="#8B5CF6" />
-    <rect x="10" y="-28" width="3" height="43" fill="#8B5CF6" />
-    <rect x="30" y="-16" width="3" height="31" fill="#8B5CF6" />
-    <rect x="50" y="-22" width="3" height="37" fill="#8B5CF6" />
-    <rect x="70" y="-5" width="3" height="20" fill="#00E5FF" />
-    <rect x="90" y="-18" width="3" height="33" fill="#00E5FF" />
-    <rect x="110" y="-8" width="3" height="23" fill="#00E5FF" />
-    <rect x="130" y="0" width="3" height="15" fill="#00E5FF" />
-  </g>
-
-  <!-- Main Footer Content -->
-  <g transform="translate(600, 60)" text-anchor="middle">
-    <!-- Center Hex Icon or Diamond -->
-    <polygon points="0,-18 10,-8 10,8 0,18 -10,8 -10,-8" fill="none" stroke="#00E5FF" stroke-width="1.2" opacity="0.8" />
-    <circle cx="0" cy="0" r="3" fill="#8B5CF6" />
-
-    <!-- Title -->
-    <text x="0" y="24" fill="#F8FAFC" class="footer-hud" font-size="13" font-weight="700">
-      ENGINEERED &amp; ARCHITECTED BY AKASH YADAV
-    </text>
-
-    <!-- Subtitle -->
-    <text x="0" y="44" fill="#64748B" class="footer-hud" font-size="9.5">
-      NEURAL // DIGITAL ARCHITECT • CONTINUOUS LEARNING • RESILIENT SYSTEMS
-    </text>
-  </g>
-
-  <!-- Bottom Left & Right Telemetry -->
-  <g transform="translate(45, 155)">
-    <text x="0" y="0" fill="#00E5FF" class="footer-hud" font-size="8.5" opacity="0.7">
-      [SYS_CORE: ONLINE]
-    </text>
-  </g>
-
-  <g transform="translate(1155, 155)">
-    <text x="0" y="0" fill="#8B5CF6" class="footer-hud" font-size="8.5" text-anchor="end" opacity="0.7">
-      GITHUB.COM/AKASHYADAV1284 // V2.8
-    </text>
-  </g>
+  <text x="38" y="122" class="f-sub" fill="#C6A56B">STATUS: ACTIVE</text>
+  <text x="1162" y="122" class="f-sub" text-anchor="end">GITHUB.COM/AKASHYADAV1284</text>
 </svg>

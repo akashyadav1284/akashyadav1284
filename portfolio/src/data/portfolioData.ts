@@ -1,0 +1,394 @@
+export interface TechItem {
+  name: string;
+  logo: string;
+  role: string;
+  projects: string[];
+}
+
+export interface TechModule {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  items: TechItem[];
+}
+
+export interface EngineeringProject {
+  id: string;
+  code: string;
+  title: string;
+  category: string;
+  year: string;
+  description: string;
+  contribution: string;
+  highlights: string[];
+  stack: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  image?: string;
+  status: "PUBLIC" | "PRIVATE ARCHITECTURE" | "LIVE DEPLOYMENT";
+}
+
+export interface AchievementItem {
+  code: string;
+  title: string;
+  issuer: string;
+  metric: string;
+  date: string;
+  detail: string;
+}
+
+export const TECH_MODULES: TechModule[] = [
+  {
+    id: "core",
+    code: "MOD // 01",
+    title: "CORE ENGINEERING",
+    subtitle: "ALGORITHMIC FOUNDATION",
+    summary:
+      "Low-level memory reasoning, deterministic algorithm design, and structured problem solving in C and C++.",
+    items: [
+      {
+        name: "C++",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+        role: "Systems programming, STL containers, and algorithmic problem solving",
+        projects: ["DSA Practice", "Competitive Programming"],
+      },
+      {
+        name: "C",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
+        role: "Procedural systems logic and embedded microcontroller fundamentals",
+        projects: ["ESP32 Firmware", "Core Systems"],
+      },
+      {
+        name: "Data Structures & Algorithms",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/thealgorithms/thealgorithms-original.svg",
+        role: "Trees, graphs, dynamic programming, and asymptotic complexity analysis",
+        projects: ["LeetCode", "Code-A-Haunt Hackathon"],
+      },
+      {
+        name: "Object-Oriented Design",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unifiedmodelinglanguage/unifiedmodelinglanguage-original.svg",
+        role: "Modular class hierarchies, interfaces, and decoupled service contracts",
+        projects: ["FleetCargex", "AI-Anomaly"],
+      },
+    ],
+  },
+  {
+    id: "fullstack",
+    code: "MOD // 02",
+    title: "FULL STACK ARCHITECTURE",
+    subtitle: "WEB & API ENGINEERING",
+    summary:
+      "Type-safe web interfaces paired with event-driven backend APIs, WebSockets, and relational/document persistence.",
+    items: [
+      {
+        name: "TypeScript",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+        role: "Strict schema validation and compile-time safety across client and API layers",
+        projects: ["AI-Anomaly", "DarkTrace", "Portfolio"],
+      },
+      {
+        name: "JavaScript",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+        role: "Async runtime logic, WebSocket event loops, and interactive DOM engineering",
+        projects: ["FleetCargex", "Wavechat", "Campus Super Hub"],
+      },
+      {
+        name: "Next.js",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+        role: "App Router architectures, SSR/API routes, and high-craft digital interfaces",
+        projects: ["FleetCargex", "DarkTrace", "Crest", "Portfolio"],
+      },
+      {
+        name: "React",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+        role: "Component state orchestration and real-time analytics visualization",
+        projects: ["AI-Anomaly", "Crest", "Wavechat"],
+      },
+      {
+        name: "Node.js & Express",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+        role: "RESTful services, JWT auth, rate-limiting, and Socket.io telemetry streams",
+        projects: ["FleetCargex", "DarkTrace", "Crest"],
+      },
+      {
+        name: "MongoDB & SQL",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+        role: "Multi-collection document models with Mongoose alongside MySQL relational schemas",
+        projects: ["AI-Anomaly", "FleetCargex", "Campus Super Hub"],
+      },
+    ],
+  },
+  {
+    id: "ai",
+    code: "MOD // 03",
+    title: "ARTIFICIAL INTELLIGENCE",
+    subtitle: "APPLIED ML & INTELLIGENCE",
+    summary:
+      "Production-ready ML pipelines for anomaly detection, forecasting, NLP summarization, and automated inference.",
+    items: [
+      {
+        name: "Python",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+        role: "ML modeling, asynchronous FastAPI inference services, and scientific pipelines",
+        projects: ["AI-Anomaly", "CrashSense AI", "DarkTrace", "Campus Super Hub"],
+      },
+      {
+        name: "Scikit-learn",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg",
+        role: "Isolation Forest, Random Forest, XGBoost, and statistical drift baselines",
+        projects: ["AI-Anomaly", "DarkTrace", "CrashSense AI"],
+      },
+      {
+        name: "TensorFlow & PyTorch",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
+        role: "Deep sequence and neural model experimentation for multi-sensor telemetry",
+        projects: ["AI-Anomaly", "AI Research Lab"],
+      },
+      {
+        name: "FastAPI",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
+        role: "Typed Pydantic v2 inference endpoints and WebSocket prediction streams",
+        projects: ["AI-Anomaly", "Campus Super Hub", "CrashSense AI"],
+      },
+      {
+        name: "LLM & RAG Workflows",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/openapi/openapi-original.svg",
+        role: "Prompt engineering, automated document/email summarization, and semantic verification",
+        projects: ["Campus Super Hub", "Veritas Fact Checker"],
+      },
+    ],
+  },
+  {
+    id: "cloud",
+    code: "MOD // 04",
+    title: "CLOUD & INFRASTRUCTURE",
+    subtitle: "DEPLOYMENT & AUTOMATION",
+    summary:
+      "Reproducible container builds, automated GitHub Actions pipelines, and managed cloud database operations.",
+    items: [
+      {
+        name: "Docker",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+        role: "Multi-stage containerization and Compose orchestration for full-stack ML apps",
+        projects: ["AI-Anomaly", "CrashSense AI"],
+      },
+      {
+        name: "Git & GitHub Actions",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+        role: "Automated testing, production validation CI/CD, and scheduled asset workflows",
+        projects: ["CrashSense AI", "akashyadav1284 Profile"],
+      },
+      {
+        name: "Vercel & Render",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
+        role: "Edge frontend deployments and Python/Node cloud service orchestration",
+        projects: ["AI-Anomaly", "Wavechat", "Campus Super Hub", "Portfolio"],
+      },
+      {
+        name: "Firebase",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
+        role: "Cloud messaging, authentication triggers, and real-time operational hooks",
+        projects: ["FleetCargex"],
+      },
+    ],
+  },
+  {
+    id: "iot",
+    code: "MOD // 05",
+    title: "EDGE COMPUTING & IOT",
+    subtitle: "HARDWARE TELEMETRY",
+    summary:
+      "Connecting microcontroller sensor arrays to real-time cloud ingestion and ML anomaly calibration.",
+    items: [
+      {
+        name: "ESP32 Firmware",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/embeddedc/embeddedc-original.svg",
+        role: "Custom C/Arduino `.ino` firmware streaming live hardware telemetry payloads",
+        projects: ["AI-Anomaly (ESP32 Firmware)"],
+      },
+      {
+        name: "Arduino",
+        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg",
+        role: "Rapid hardware prototyping, analog/digital sensor acquisition, and calibration",
+        projects: ["AI-Anomaly", "CREST Robotics & AI"],
+      },
+    ],
+  },
+];
+
+export const ENGINEERING_PROJECTS: EngineeringProject[] = [
+  {
+    id: "ai-anomaly",
+    code: "CASE // 01",
+    title: "AI-Based IoT Sensor Anomaly Detection",
+    category: "EDGE IOT & APPLIED MACHINE LEARNING",
+    year: "2026",
+    description:
+      "Research-oriented multi-sensor IoT telemetry platform combining causal ML anomaly detection, explainability, virtual sensor simulation, and real-time WebSocket analytics.",
+    contribution:
+      "Architected the monorepo across FastAPI backend, 6-model ML research engine, ESP32 firmware, React 18 + TypeScript dashboard, and Docker multi-stage deployment.",
+    highlights: [
+      "6 standardized ML models with causal preprocessing & threshold calibration",
+      "Asynchronous FastAPI service backed by MongoDB across 6 collections",
+      "ESP32 microcontroller firmware (`esp32_firmware.ino`) & virtual IoT simulator",
+      "Verified with 34 backend tests, sliding-window rate limiting, and Docker Compose",
+    ],
+    stack: ["FastAPI", "React 18", "TypeScript", "Python ML", "MongoDB", "ESP32", "Docker"],
+    githubUrl: "https://github.com/akashyadav1284/AI-Anomaly",
+    liveUrl: "https://ai-anomaly.vercel.app",
+    status: "LIVE DEPLOYMENT",
+  },
+  {
+    id: "darktrace",
+    code: "CASE // 02",
+    title: "DarkTrace (Aegis.SOC)",
+    category: "SECURITY OPERATIONS & THREAT FORECASTING",
+    year: "2026",
+    description:
+      "Enterprise-inspired Security Operations Center monitoring live network traffic, detecting anomalous packets via Isolation Forest, and projecting 24-hour threat probabilities.",
+    contribution:
+      "Engineered the 3-service architecture uniting a Next.js SOC console, Node.js/Socket.io IDS stream processor, and Python Flask ML prediction microservice.",
+    highlights: [
+      "Isolation Forest anomaly detection + Random Forest 24h threat forecasting",
+      "Live IDS `snort.log` file tailing streamed over WebSockets with GeoIP mapping",
+      "Automated OS-level firewall response hooks (`netsh advfirewall`) for critical alerts",
+      "Real-time threat console, port analytics, and MongoDB Atlas incident logs",
+    ],
+    stack: ["Next.js", "Node.js", "Express", "Socket.io", "Python Flask", "Scikit-learn", "MongoDB"],
+    githubUrl: "https://github.com/akashyadav1284/DarkTrace",
+    image: "/projects/darktrace.png",
+    status: "PUBLIC",
+  },
+  {
+    id: "fleetcargex",
+    code: "CASE // 03",
+    title: "FleetCargex",
+    category: "MULTI-SURFACE LOGISTICS ARCHITECTURE",
+    year: "2026",
+    description:
+      "Full-scale cargo and logistics ecosystem spanning dedicated User, Agency, Driver, and Admin web applications alongside mobile clients and a centralized API server.",
+    contribution:
+      "Designed and built the Node.js/Express/MongoDB backend server, Next.js landing & portal apps, Socket.io real-time dispatch tracking, and Razorpay/Firebase integrations.",
+    highlights: [
+      "Unified Express API server with Helmet, Zod validation, rate limiting, and JWT",
+      "Real-time Socket.io tracking across User, Driver, Agency, and Admin portals",
+      "Cloudinary media pipelines, Firebase Admin notifications, and Razorpay payments",
+    ],
+    stack: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "Socket.io", "Firebase"],
+    status: "PRIVATE ARCHITECTURE",
+  },
+  {
+    id: "crest",
+    code: "CASE // 04",
+    title: "CREST — Innovation Studio Club",
+    category: "WEBGL & INTERACTIVE MISSION CONTROL",
+    year: "2025",
+    description:
+      "Official interactive 3D web platform for the CREST Robotics & AI Club at Lovely Professional University, engineered for events, domains, and hackathon workflows.",
+    contribution:
+      "Built the interactive Three.js / WebGL scenes, GSAP motion transitions, and backend submission workflows as Technical Member of the CREST Club.",
+    highlights: [
+      "Custom Three.js WebGL interactive scene with GSAP choreography",
+      "Event, domain, team showcase, and hackathon management modules",
+      "Integrated Express/MongoDB backend for project submissions and admin control",
+    ],
+    stack: ["Next.js", "React", "Three.js", "GSAP", "Node.js", "MongoDB", "Tailwind CSS"],
+    githubUrl: "https://github.com/akashyadav1284/Crest",
+    image: "/projects/crest.png",
+    status: "PUBLIC",
+  },
+  {
+    id: "campus-hub",
+    code: "CASE // 05",
+    title: "Campus Super Hub",
+    category: "APPLIED AI & STUDENT PRODUCTIVITY",
+    year: "2026",
+    description:
+      "University operations dashboard uniting an AI academic email summarizer, live mess menu interface, and database-backed student exchange utilities.",
+    contribution:
+      "Collaborated during the AI Fusion Hackathon (Advitiya'26, IIT Ropar) to prototype the FastAPI backend, MySQL schema, and email summarization interface.",
+    highlights: [
+      "FastAPI + MySQL persistence layer for email summaries and campus services",
+      "Categorizes and condenses long academic notices into actionable digests",
+      "Configured for single-click Render deployment (`render.yaml`) with health checks",
+    ],
+    stack: ["FastAPI", "Python", "MySQL", "JavaScript", "HTML5", "CSS3"],
+    githubUrl: "https://github.com/akashyadav1284/campus-Super-Hub",
+    image: "/projects/campus-hub.png",
+    status: "PUBLIC",
+  },
+  {
+    id: "crashsense",
+    code: "CASE // 06",
+    title: "CrashSense AI & Wavechat",
+    category: "ML SIMULATION LAB & REAL-TIME WEB",
+    year: "2026",
+    description:
+      "Statistical ML research workbench featuring walk-forward validation, KS/PSI drift testing, and Monte Carlo simulation—paired with Wavechat real-time messaging.",
+    contribution:
+      "Built the modular FastAPI + Next.js 15 research dashboard for CrashSense AI (48 integration tests) and deployed Wavechat on Vercel.",
+    highlights: [
+      "Zero-lookahead feature extraction, XGBoost & Random Forest walk-forward validation",
+      "Statistical analytics: Wilson CI, KS/PSI drift testing, and Ljung-Box checks",
+      "Wavechat real-time JavaScript communication platform live on Vercel",
+    ],
+    stack: ["Next.js 15", "FastAPI", "Python", "XGBoost", "MongoDB", "JavaScript"],
+    githubUrl: "https://github.com/akashyadav1284/crashsense-ai",
+    liveUrl: "https://wavechat-bay.vercel.app",
+    image: "/projects/Wavechat.png",
+    status: "LIVE DEPLOYMENT",
+  },
+];
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    code: "ACH // 01",
+    title: "Naukri Campus Young Turks 2025",
+    issuer: "Naukri Campus — India's Largest Skill Contest",
+    metric: "99.96 Percentile",
+    date: "SEP 2025",
+    detail: "Ranked in the top 0.04% nationwide across analytical and technical engineering assessments.",
+  },
+  {
+    code: "ACH // 02",
+    title: "JEE Main & JEE Advanced 2025",
+    issuer: "National Testing Agency / IIT Kanpur",
+    metric: "97.6%ile · AIR 26,358",
+    date: "APR – MAY 2025",
+    detail: "Secured 97.6 percentile in JEE Main (AIR 45,712) and qualified JEE Advanced 2025 (83/360).",
+  },
+  {
+    code: "ACH // 03",
+    title: "CREST Club — Technical Member",
+    issuer: "Lovely Professional University (Robotics & AI)",
+    metric: "WebGL Lead",
+    date: "DEC 2025",
+    detail: "Designed and engineered the complete 3D interactive web platform for the CREST Innovation Studio.",
+  },
+  {
+    code: "ACH // 04",
+    title: "Hackathons & Competitive Prototyping",
+    issuer: "IIT Ropar (Advitiya'26) & Coding Blocks LPU",
+    metric: "#7 Code-A-Haunt",
+    date: "OCT 2025 – FEB 2026",
+    detail: "7th place in Code-A-Haunt interuniversity hackathon; rapid 3-hour build at AI Fusion Hackathon, IIT Ropar.",
+  },
+  {
+    code: "ACH // 05",
+    title: "AI & Systems Certifications",
+    issuer: "Saylor Academy · Infosys Springboard · OpenxAI",
+    metric: "Verified Credentials",
+    date: "AUG 2025 – MAR 2026",
+    detail: "CS205 Building with Artificial Intelligence, Introduction to AI, and Hands-on AI Bootcamp.",
+  },
+];
+
+export const SOCIAL_LINKS = {
+  github: "https://github.com/akashyadav1284",
+  linkedin: "https://www.linkedin.com/in/akasxhyadav/",
+  email: "akashyadav9992462520@gmail.com",
+  instagram: "https://www.instagram.com/akasxh_yadav/",
+  portfolio: "https://portfolio-akash-rho.vercel.app",
+};
