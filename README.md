@@ -33,9 +33,7 @@
 <br />
 
 <div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=cpp,c,py,ts,js,react,nextjs,tailwind,nodejs,express,fastapi,mongodb,mysql,firebase,tensorflow,pytorch,sklearn,docker,git,github,vercel,arduino&perline=11&theme=dark" alt="Engineering Stack" />
-  </a>
+  <img src="assets/tech-tiles.svg" alt="Verified Production Engineering Stack" width="100%" />
 </div>
 
 <p align="center">

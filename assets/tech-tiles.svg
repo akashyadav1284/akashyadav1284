@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="tile-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121213" />
+      <stop offset="100%" stop-color="#070708" />
+    </linearGradient>
+    <linearGradient id="tile-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEEEEE" stop-opacity="0.09" />
+      <stop offset="50%" stop-color="#B99A63" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#080808" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="tile-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B99A63" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#B9B9B9" stop-opacity="0.12" />
+    </linearGradient>
+    <style>
+      .t-kicker {
+        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        fill: #B99A63;
+      }
+      .t-code {
+        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        fill: #EEEEEE;
+      }
+      .t-name {
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        fill: #EEEEEE;
+      }
+      .t-role {
+        font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+        font-size: 9.5px;
+        letter-spacing: 0.14em;
+        fill: #77797D;
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" fill="#030303" />
+  <text x="16" y="22" class="t-kicker">ENGINEERING ARSENAL // VERIFIED PRODUCTION STACK</text>
+  <line x1="16" y1="34" x2="1184" y2="34" stroke="#191919" stroke-width="1" />
+
+  <!-- 4 Rows x 4 Columns = 16 Large HD Chamfered Tiles (280 x 106 each, gap 16) -->
+  <!-- Row 1: Core & Languages -->
+  <g transform="translate(16, 52)">
+    <!-- 01 C++ -->
+    <g transform="translate(0, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle">C++</text>
+      <text x="82" y="46" class="t-name">C++ / C</text>
+      <text x="82" y="66" class="t-role">DSA · CORE LOGIC</text>
+    </g>
+
+    <!-- 02 Python -->
+    <g transform="translate(296, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle" fill="#B99A63">PY</text>
+      <text x="82" y="46" class="t-name">PYTHON</text>
+      <text x="82" y="66" class="t-role">AI · ML · BACKEND</text>
+    </g>
+
+    <!-- 03 TypeScript -->
+    <g transform="translate(592, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle">TS</text>
+      <text x="82" y="46" class="t-name">TYPESCRIPT</text>
+      <text x="82" y="66" class="t-role">STRICT FULL STACK</text>
+    </g>
+
+    <!-- 04 JavaScript -->
+    <g transform="translate(888, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle" fill="#B99A63">JS</text>
+      <text x="82" y="46" class="t-name">JAVASCRIPT</text>
+      <text x="82" y="66" class="t-role">ASYNC · WEB APIS</text>
+    </g>
+  </g>
+
+  <!-- Row 2: Frontend & WebGL -->
+  <g transform="translate(16, 174)">
+    <!-- 05 Next.js -->
+    <g transform="translate(0, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle">N↗</text>
+      <text x="82" y="46" class="t-name">NEXT.JS</text>
+      <text x="82" y="66" class="t-role">APP ROUTER · SSR</text>
+    </g>
+
+    <!-- 06 React -->
+    <g transform="translate(296, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <circle cx="43" cy="47" r="4" fill="#B99A63" />
+      <ellipse cx="43" cy="47" rx="15" ry="6" stroke="#EEEEEE" stroke-width="1.2" transform="rotate(30 43 47)" />
+      <ellipse cx="43" cy="47" rx="15" ry="6" stroke="#EEEEEE" stroke-width="1.2" transform="rotate(-30 43 47)" />
+      <text x="82" y="46" class="t-name">REACT</text>
+      <text x="82" y="66" class="t-role">UI ARCHITECTURE</text>
+    </g>
+
+    <!-- 07 Three.js / WebGL -->
+    <g transform="translate(592, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <polygon points="43,32 56,57 30,57" stroke="#EEEEEE" stroke-width="1.4" />
+      <polygon points="43,39 50,53 36,53" stroke="#B99A63" stroke-width="1.1" />
+      <text x="82" y="46" class="t-name">THREE.JS</text>
+      <text x="82" y="66" class="t-role">3D WEBGL · R3F</text>
+    </g>
+
+    <!-- 08 Tailwind CSS -->
+    <g transform="translate(888, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle">TW</text>
+      <text x="82" y="46" class="t-name">TAILWIND</text>
+      <text x="82" y="66" class="t-role">DESIGN SYSTEMS</text>
+    </g>
+  </g>
+
+  <!-- Row 3: Backend & Databases -->
+  <g transform="translate(16, 296)">
+    <!-- 09 Node.js & Express -->
+    <g transform="translate(0, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <polygon points="43,31 56,39 56,55 43,63 30,55 30,39" stroke="#B99A63" stroke-width="1.4" />
+      <text x="82" y="46" class="t-name">NODE · EXPRESS</text>
+      <text x="82" y="66" class="t-role">REST · SOCKET.IO</text>
+    </g>
+
+    <!-- 10 FastAPI -->
+    <g transform="translate(296, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <polygon points="46,32 34,49 43,49 40,62 52,45 43,45" fill="#EEEEEE" />
+      <text x="82" y="46" class="t-name">FASTAPI</text>
+      <text x="82" y="66" class="t-role">ASYNC ML APIS</text>
+    </g>
+
+    <!-- 11 MongoDB -->
+    <g transform="translate(592, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle" fill="#B99A63">DB</text>
+      <text x="82" y="46" class="t-name">MONGODB</text>
+      <text x="82" y="66" class="t-role">ATLAS · MONGOOSE</text>
+    </g>
+
+    <!-- 12 MySQL -->
+    <g transform="translate(888, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle">SQL</text>
+      <text x="82" y="46" class="t-name">MYSQL</text>
+      <text x="82" y="66" class="t-role">RELATIONAL DATA</text>
+    </g>
+  </g>
+
+  <!-- Row 4: AI/ML, Cloud & Edge Hardware -->
+  <g transform="translate(16, 418)">
+    <!-- 13 PyTorch / TensorFlow -->
+    <g transform="translate(0, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle" fill="#B99A63">AI</text>
+      <text x="82" y="46" class="t-name">PYTORCH · TF</text>
+      <text x="82" y="66" class="t-role">NEURAL NETWORKS</text>
+    </g>
+
+    <!-- 14 Scikit-learn -->
+    <g transform="translate(296, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle">ML</text>
+      <text x="82" y="46" class="t-name">SCIKIT-LEARN</text>
+      <text x="82" y="66" class="t-role">ISOLATION · DRIFT</text>
+    </g>
+
+    <!-- 15 Docker & Cloud -->
+    <g transform="translate(592, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <rect x="31" y="38" width="7" height="7" stroke="#EEEEEE" />
+      <rect x="40" y="38" width="7" height="7" stroke="#B99A63" />
+      <rect x="49" y="38" width="7" height="7" stroke="#EEEEEE" />
+      <rect x="35" y="48" width="18" height="7" stroke="#B9B9B9" />
+      <text x="82" y="46" class="t-name">DOCKER · CI/CD</text>
+      <text x="82" y="66" class="t-role">VERCEL · FIREBASE</text>
+    </g>
+
+    <!-- 16 ESP32 & Arduino -->
+    <g transform="translate(888, 0)">
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-bg)" stroke="#262628" stroke-width="1.1" />
+      <polygon points="14,0 266,0 280,14 280,92 266,106 14,106 0,92 0,14" fill="url(#tile-glass)" />
+      <line x1="16" y1="1" x2="110" y2="1" stroke="url(#tile-gold)" stroke-width="1.4" />
+      <rect x="20" y="24" width="46" height="46" fill="#050505" stroke="#2D2D30" />
+      <text x="43" y="53" class="t-code" text-anchor="middle" fill="#B99A63">IO</text>
+      <text x="82" y="46" class="t-name">ESP32 · ARDUINO</text>
+      <text x="82" y="66" class="t-role">EDGE TELEMETRY</text>
+    </g>
+  </g>
+</svg>
