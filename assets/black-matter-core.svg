@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="sing-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" />
+      <stop offset="50%" stop-color="#040405" />
+      <stop offset="100%" stop-color="#08080A" />
+    </linearGradient>
+
+    <radialGradient id="core-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B99A63" stop-opacity="0.32" />
+      <stop offset="40%" stop-color="#EEEEEE" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#030303" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="event-horizon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="72%" stop-color="#050506" />
+      <stop offset="92%" stop-color="#B99A63" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#EEEEEE" stop-opacity="0.9" />
+    </radialGradient>
+
+    <linearGradient id="radar-sweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B99A63" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#B99A63" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="wave-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B99A63" stop-opacity="0" />
+      <stop offset="50%" stop-color="#B99A63" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#B99A63" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="sing-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="sing-clip">
+      <polygon points="26,8 1174,8 1192,26 1192,334 1174,352 26,352 8,334 8,26" />
+    </clipPath>
+
+    <style>
+      @keyframes rot-cw {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes rot-ccw {
+        0% { transform: rotate(360deg); }
+        100% { transform: rotate(0deg); }
+      }
+      @keyframes core-breathe {
+        0%, 100% { transform: scale(1); opacity: 0.92; }
+        50% { transform: scale(1.08); opacity: 1; }
+      }
+      @keyframes shock-expand {
+        0% { transform: scale(0.55); opacity: 0.85; }
+        100% { transform: scale(1.65); opacity: 0; }
+      }
+      @keyframes wave-slide {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-160px); }
+      }
+      @keyframes radar-spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      .ring-a { transform-origin: 600px 180px; animation: rot-cw 18s linear infinite; }
+      .ring-b { transform-origin: 600px 180px; animation: rot-ccw 14s linear infinite; }
+      .ring-c { transform-origin: 600px 180px; animation: rot-cw 9s linear infinite; }
+      .ring-sat { transform-origin: 600px 180px; animation: rot-cw 22s linear infinite; }
+      .core-pulse { transform-origin: 600px 180px; animation: core-breathe 3.6s ease-in-out infinite; }
+      .shockwave { transform-origin: 600px 180px; animation: shock-expand 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+      .wave-motion { animation: wave-slide 4s linear infinite; }
+      .radar-arm { transform-origin: 1020px 180px; animation: radar-spin 6s linear infinite; }
+
+      .hud-k { font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 9.5px; letter-spacing: 0.22em; }
+      .hud-v { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 0.06em; fill: #EEEEEE; }
+      .sat-txt { font-family: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="360" fill="#030303" />
+
+  <g clip-path="url(#sing-clip)">
+    <polygon points="26,8 1174,8 1192,26 1192,334 1174,352 26,352 8,334 8,26" fill="url(#sing-bg)" />
+
+    <!-- Ambient Core Aura -->
+    <circle cx="600" cy="180" r="240" fill="url(#core-aura)" />
+
+    <!-- Left Wing: Gravitational Oscilloscope -->
+    <g opacity="0.9">
+      <text x="42" y="44" fill="#B99A63" class="hud-k">SIGNAL // HARMONIC FIELD</text>
+      <line x1="42" y1="58" x2="320" y2="58" stroke="#19191C" />
+
+      <!-- Oscilloscope Grid & Moving Dual Sine Wave -->
+      <rect x="42" y="76" width="278" height="106" fill="#050506" stroke="#1E1E22" />
+      <line x1="42" y1="129" x2="320" y2="129" stroke="#17171A" stroke-dasharray="4 4" />
+      <g clip-path="url(#sing-clip)">
+        <g class="wave-motion">
+          <path d="M 42 129 Q 82 88, 122 129 T 202 129 T 282 129 T 362 129 T 442 129" stroke="url(#wave-gold)" stroke-width="2" />
+          <path d="M 42 129 Q 82 162, 122 129 T 202 129 T 282 129 T 362 129 T 442 129" stroke="#B9B9B9" stroke-opacity="0.35" stroke-width="1.2" />
+        </g>
+      </g>
+
+      <text x="42" y="212" fill="#77797D" class="hud-k">ARCHITECTURE</text>
+      <text x="42" y="236" class="hud-v">FULL STACK · AI/ML</text>
+      <text x="42" y="264" fill="#77797D" class="hud-k">FOUNDATION</text>
+      <text x="42" y="288" class="hud-v" fill="#B99A63">LPU · CSE (AIML)</text>
+      <text x="42" y="324" fill="#6D7075" class="hud-k">C++ · PYTHON · TYPESCRIPT · IOT</text>
+    </g>
+
+    <!-- Centerpiece: 4D Black Matter Gyroscope Singularity -->
+    <g>
+      <!-- Outer Precision Dashed Track -->
+      <circle cx="600" cy="180" r="144" stroke="#1F1F23" stroke-width="1" stroke-dasharray="3 7" />
+
+      <!-- Rotating Gyroscope Ring A (Horizontal Skew) -->
+      <g class="ring-a">
+        <ellipse cx="600" cy="180" rx="132" ry="48" stroke="#B9B9B9" stroke-opacity="0.48" stroke-width="1.4" />
+        <circle cx="732" cy="180" r="3.5" fill="#EEEEEE" />
+        <circle cx="468" cy="180" r="3.5" fill="#B99A63" />
+      </g>
+
+      <!-- Rotating Gyroscope Ring B (Tilted +58deg) -->
+      <g class="ring-b">
+        <ellipse cx="600" cy="180" rx="128" ry="44" stroke="#B99A63" stroke-opacity="0.7" stroke-width="1.5" transform="rotate(58 600 180)" />
+        <circle cx="600" cy="52" r="3" fill="#B99A63" />
+      </g>
+
+      <!-- Rotating Gyroscope Ring C (Tilted -58deg) -->
+      <g class="ring-c">
+        <ellipse cx="600" cy="180" rx="116" ry="38" stroke="#EEEEEE" stroke-opacity="0.45" stroke-width="1.2" transform="rotate(-58 600 180)" />
+      </g>
+
+      <!-- Shockwave Pulse Ring -->
+      <circle cx="600" cy="180" r="64" stroke="#B99A63" stroke-opacity="0.55" stroke-width="1.2" class="shockwave" />
+
+      <!-- Orbiting Tech Satellites in Official Brand Colors -->
+      <g class="ring-sat">
+        <!-- TS (#3178C6) -->
+        <g transform="translate(600, 36)">
+          <circle cx="0" cy="0" r="11" fill="#050506" stroke="#3178C6" stroke-width="1.5" />
+          <text x="0" y="3" fill="#3178C6" class="sat-txt" text-anchor="middle">TS</text>
+        </g>
+        <!-- PY (#FFD43B) -->
+        <g transform="translate(725, 108)">
+          <circle cx="0" cy="0" r="11" fill="#050506" stroke="#3776AB" stroke-width="1.5" />
+          <text x="0" y="3" fill="#FFD43B" class="sat-txt" text-anchor="middle">PY</text>
+        </g>
+        <!-- AI (#EE4C2C) -->
+        <g transform="translate(725, 252)">
+          <circle cx="0" cy="0" r="11" fill="#050506" stroke="#EE4C2C" stroke-width="1.5" />
+          <text x="0" y="3" fill="#EE4C2C" class="sat-txt" text-anchor="middle">AI</text>
+        </g>
+        <!-- C++ (#00599C) -->
+        <g transform="translate(600, 324)">
+          <circle cx="0" cy="0" r="11" fill="#050506" stroke="#659AD2" stroke-width="1.5" />
+          <text x="0" y="3" fill="#659AD2" class="sat-txt" text-anchor="middle">C++</text>
+        </g>
+        <!-- IOT (#00979D) -->
+        <g transform="translate(475, 252)">
+          <circle cx="0" cy="0" r="11" fill="#050506" stroke="#00979D" stroke-width="1.5" />
+          <text x="0" y="3" fill="#2DD4BF" class="sat-txt" text-anchor="middle">IO</text>
+        </g>
+        <!-- REACT (#61DAFB) -->
+        <g transform="translate(475, 108)">
+          <circle cx="0" cy="0" r="11" fill="#050506" stroke="#61DAFB" stroke-width="1.5" />
+          <text x="0" y="3" fill="#61DAFB" class="sat-txt" text-anchor="middle">RX</text>
+        </g>
+      </g>
+
+      <!-- Event Horizon Black Matter Core -->
+      <g class="core-pulse" filter="url(#sing-glow)">
+        <circle cx="600" cy="180" r="46" fill="url(#event-horizon)" />
+        <polygon points="600,150 626,180 600,210 574,180" fill="#040405" stroke="#B99A63" stroke-width="1.5" />
+        <circle cx="600" cy="180" r="6" fill="#EEEEEE" />
+      </g>
+    </g>
+
+    <!-- Right Wing: Telemetry Radar & Verified Coordinates -->
+    <g>
+      <text x="1158" y="44" fill="#B99A63" class="hud-k" text-anchor="end">RADAR // LIVE MATRIX</text>
+      <line x1="880" y1="58" x2="1158" y2="58" stroke="#19191C" />
+
+      <!-- Chamfered Radar Circle -->
+      <circle cx="1020" cy="180" r="78" fill="#050506" stroke="#1E1E22" />
+      <circle cx="1020" cy="180" r="52" stroke="#19191C" stroke-dasharray="3 4" />
+      <circle cx="1020" cy="180" r="26" stroke="#19191C" />
+      <line x1="942" y1="180" x2="1098" y2="180" stroke="#18181B" />
+      <line x1="1020" y1="102" x2="1020" y2="258" stroke="#18181B" />
+
+      <g class="radar-arm">
+        <path d="M 1020 180 L 1020 102 A 78 78 0 0 1 1088 142 Z" fill="url(#radar-sweep)" />
+        <line x1="1020" y1="180" x2="1020" y2="102" stroke="#B99A63" stroke-width="1.6" />
+      </g>
+
+      <!-- Radar Blips -->
+      <circle cx="1054" cy="148" r="3" fill="#B99A63" />
+      <circle cx="984" cy="206" r="2.5" fill="#3178C6" />
+      <circle cx="1046" cy="212" r="2.5" fill="#2DD4BF" />
+
+      <text x="1158" y="294" fill="#EEEEEE" class="hud-k" text-anchor="end">99.96%ILE YOUNG TURKS · 8.11 CGPA</text>
+      <text x="1158" y="316" fill="#77797D" class="hud-k" text-anchor="end">28.36°N · 76.13°E // HARYANA, IN</text>
+    </g>
+  </g>
+
+  <!-- Outer Chamfered Chassis & Champagne Corner Brackets -->
+  <polygon points="26,8 1174,8 1192,26 1192,334 1174,352 26,352 8,334 8,26" fill="none" stroke="#262629" stroke-width="1.2" />
+  <path d="M 8 52 L 8 26 L 26 8 L 52 8" stroke="#B99A63" stroke-width="1.6" />
+  <path d="M 1148 8 L 1174 8 L 1192 26 L 1192 52" stroke="#B99A63" stroke-width="1.6" />
+  <path d="M 8 308 L 8 334 L 26 352 L 52 352" stroke="#B99A63" stroke-width="1.6" />
+  <path d="M 1148 352 L 1174 352 L 1192 334 L 1192 308" stroke="#B99A63" stroke-width="1.6" />
+</svg>
+

@@ -7,17 +7,15 @@
 <br />
 
 <div align="center">
-  <img src="assets/akash-portrait-print.webp" alt="Akash Yadav" width="240" />
-  <br />
-  <sub>
-    <a href="https://portfolio-akash-rho.vercel.app"><b>INTERACTIVE 3D PORTFOLIO ↗</b></a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://www.linkedin.com/in/akasxhyadav/">LinkedIn ↗</a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="mailto:akashyadav9992462520@gmail.com">Email ↗</a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="./portfolio">Source ↗</a>
-  </sub>
+  <img src="assets/black-matter-core.svg" alt="Black Matter 4D Gyroscope Singularity" width="100%" />
+  <br /><br />
+  <a href="https://portfolio-akash-rho.vercel.app"><img src="assets/btn-portfolio.svg" alt="3D Portfolio" width="190" /></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/akasxhyadav/"><img src="assets/btn-linkedin.svg" alt="LinkedIn" width="135" /></a>
+  &nbsp;
+  <a href="mailto:akashyadav9992462520@gmail.com"><img src="assets/btn-email.svg" alt="Email" width="135" /></a>
+  &nbsp;
+  <a href="./portfolio"><img src="assets/btn-source.svg" alt="Source" width="135" /></a>
 </div>
 
 <br />

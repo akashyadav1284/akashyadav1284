@@ -1,11 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import PixelPrintPortrait from "./PixelPrintPortrait";
+
+const SingularityCore = dynamic(() => import("./SingularityCore"), { ssr: false });
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -154,7 +156,7 @@ export default function IdentityExhibition() {
             </motion.div>
           </div>
 
-          {/* Pixel-Printing Chamfered 3D Portrait */}
+          {/* Interactive 3D Black Matter Singularity Core */}
           <motion.div
             style={{ y: portraitParallax }}
             initial={{ opacity: 0, scale: 0.92 }}
@@ -162,7 +164,7 @@ export default function IdentityExhibition() {
             transition={{ duration: 0.9, delay: 0.45 }}
             className="lg:col-span-5"
           >
-            <PixelPrintPortrait />
+            <SingularityCore />
           </motion.div>
         </div>
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" width="180" height="44" fill="none">
+  <polygon points="10,2 170,2 178,10 178,34 170,42 10,42 2,34 2,10" fill="#0D0D0F" stroke="#2D2D30" stroke-width="1.2" />
+  <line x1="14" y1="2.5" x2="68" y2="2.5" stroke="#B99A63" stroke-width="2" />
+  <text x="90" y="26" fill="#EEEEEE" font-family="'SF Mono','JetBrains Mono',Menlo,monospace" font-size="11" font-weight="600" letter-spacing="2" text-anchor="middle">SOURCE ↗</text>
+</svg>
+
