@@ -25,10 +25,10 @@
         100% { transform: translate(313px, 286px); }
       }
       @keyframes paddle-slide {
-        0%   { transform: translateX(218px); }
-        42%  { transform: translateX(504px); }
-        80%  { transform: translateX(963px); }
-        100% { transform: translateX(218px); }
+        0%   { transform: translateX(214px); }
+        42%  { transform: translateX(500px); }
+        80%  { transform: translateX(955px); }
+        100% { transform: translateX(214px); }
       }
       @keyframes trace-flow {
         0%   { stroke-dashoffset: 1200; }
@@ -58,33 +58,33 @@
 
   <!-- Top Telemetry Header -->
   <text x="36" y="38" fill="#E34F26" class="hud-xs">COMMIT BREAKOUT // LANGUAGE REACTOR ARENA</text>
-  <text x="1164" y="38" fill="#B9B9B9" class="hud-xs" text-anchor="end">LAST COMMIT: d24835a (HTML) · 2026-12-02 10:13 UTC</text>
+  <text x="1164" y="38" fill="#B9B9B9" class="hud-xs" text-anchor="end">LAST COMMIT: f68d986 (HTML) · 2026-12-03 14:33 UTC</text>
   <line x1="36" y1="52" x2="1164" y2="52" stroke="#19191B" stroke-width="1" />
 
   <!-- Dynamic Language Bricks (Width & Height scaled by Real Language Usage) -->
   <g class="brick brick-0"><rect x="42.0" y="84" width="543.5" height="41.5" rx="4" fill="#3178C6" fill-opacity="0.16" stroke="#3178C6" stroke-width="1.6" /><line x1="48.0" y1="85" x2="579.5" y2="85" stroke="#3178C6" stroke-width="2.4" /><text x="313.7" y="108.8" fill="#EEEEEE" class="brick-txt" text-anchor="middle">TYPESCRIPT · 52%</text></g><g class="brick brick-1"><rect x="595.5" y="84" width="146.3" height="31.6" rx="4" fill="#3776AB" fill-opacity="0.16" stroke="#3776AB" stroke-width="1.6" /><line x1="601.5" y1="85" x2="735.8" y2="85" stroke="#3776AB" stroke-width="2.4" /><text x="668.6" y="103.8" fill="#EEEEEE" class="brick-txt" text-anchor="middle">PYTHON · 14%</text></g><g class="brick brick-2"><rect x="751.8" y="84" width="146.3" height="31.6" rx="4" fill="#E34F26" fill-opacity="0.16" stroke="#E34F26" stroke-width="1.6" /><line x1="757.8" y1="85" x2="892.1" y2="85" stroke="#E34F26" stroke-width="2.4" /><text x="824.9" y="103.8" fill="#EEEEEE" class="brick-txt" text-anchor="middle">HTML · 14%</text></g><g class="brick brick-3"><rect x="908.1" y="84" width="104.5" height="30.6" rx="4" fill="#F7DF1E" fill-opacity="0.16" stroke="#F7DF1E" stroke-width="1.6" /><line x1="914.1" y1="85" x2="1006.6" y2="85" stroke="#F7DF1E" stroke-width="2.4" /><text x="960.3" y="103.3" fill="#EEEEEE" class="brick-txt" text-anchor="middle">JAVASCRIPT · 10%</text></g><g class="brick brick-4"><rect x="1022.6" y="84" width="62.7" height="29.6" rx="4" fill="#00599C" fill-opacity="0.16" stroke="#00599C" stroke-width="1.6" /><line x1="1028.6" y1="85" x2="1079.3" y2="85" stroke="#00599C" stroke-width="2.4" /><text x="1053.9" y="102.8" fill="#EEEEEE" class="brick-txt" text-anchor="middle">C++ · 6%</text></g><g class="brick brick-5"><rect x="1095.3" y="84" width="62.7" height="29.6" rx="4" fill="#264DE4" fill-opacity="0.16" stroke="#264DE4" stroke-width="1.6" /><line x1="1101.3" y1="85" x2="1152.0" y2="85" stroke="#264DE4" stroke-width="2.4" /><text x="1126.6" y="102.8" fill="#EEEEEE" class="brick-txt" text-anchor="middle">CSS · 6%</text></g>
 
   <!-- Live Commit Trajectory Trace (Colored by Latest Commit, Thickness by Commit Volume) -->
-  <path d="M 180,215 L 390,241 L 600,203 L 810,229 L 1020,191" stroke="#E34F26" stroke-opacity="0.55" stroke-width="2.88" class="commit-trace" />
-  <circle cx="180" cy="215" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="180" y="204" fill="#E34F26" class="sha-txt" text-anchor="middle">d24835a (HTML)</text><circle cx="390" cy="241" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="390" y="230" fill="#E34F26" class="sha-txt" text-anchor="middle">acb511e (HTML)</text><circle cx="600" cy="203" r="4.5" fill="#B99A63" stroke="#030303" stroke-width="1.5" /><text x="600" y="192" fill="#B99A63" class="sha-txt" text-anchor="middle">c88438d (Docs/Config)</text><circle cx="810" cy="229" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="810" y="218" fill="#E34F26" class="sha-txt" text-anchor="middle">57d9d86 (HTML)</text><circle cx="1020" cy="191" r="4.5" fill="#B99A63" stroke="#030303" stroke-width="1.5" /><text x="1020" y="180" fill="#B99A63" class="sha-txt" text-anchor="middle">f28e861 (Docs/Config)</text>
+  <path d="M 180,215 L 390,241 L 600,203 L 810,229 L 1020,191" stroke="#E34F26" stroke-opacity="0.55" stroke-width="3.06" class="commit-trace" />
+  <circle cx="180" cy="215" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="180" y="204" fill="#E34F26" class="sha-txt" text-anchor="middle">f68d986 (HTML)</text><circle cx="390" cy="241" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="390" y="230" fill="#E34F26" class="sha-txt" text-anchor="middle">6cf0889 (HTML)</text><circle cx="600" cy="203" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="600" y="192" fill="#E34F26" class="sha-txt" text-anchor="middle">9203537 (HTML)</text><circle cx="810" cy="229" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="810" y="218" fill="#E34F26" class="sha-txt" text-anchor="middle">a52ff4d (HTML)</text><circle cx="1020" cy="191" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="1020" y="180" fill="#E34F26" class="sha-txt" text-anchor="middle">a82b614 (HTML)</text>
 
   <!-- Animated Reactor Orb (Color = Latest Commit Language, Size = 14D Commit Intensity) -->
   <g class="reactor-orb" filter="url(#orb-glow)">
-    <circle cx="0" cy="0" r="13.0" fill="#E34F26" />
-    <circle cx="0" cy="0" r="5.9" fill="#EEEEEE" />
+    <circle cx="0" cy="0" r="13.6" fill="#E34F26" />
+    <circle cx="0" cy="0" r="6.1" fill="#EEEEEE" />
   </g>
 
   <!-- Animated Sliding Metallic Paddle (Width scaled by Recent Commits) -->
   <g transform="translate(0, 298)">
     <g class="laser-paddle">
-      <rect x="0" y="0" width="191.8" height="9" rx="4.5" fill="#18181B" stroke="#E34F26" stroke-width="1.8" />
-      <rect x="12" y="2.5" width="167.8" height="4" rx="2" fill="#E34F26" opacity="0.85" />
+      <rect x="0" y="0" width="199.6" height="9" rx="4.5" fill="#18181B" stroke="#E34F26" stroke-width="1.8" />
+      <rect x="12" y="2.5" width="175.6" height="4" rx="2" fill="#E34F26" opacity="0.85" />
     </g>
   </g>
 
   <!-- Bottom Size & Color Telemetry Readout -->
   <line x1="36" y1="326" x2="1164" y2="326" stroke="#19191B" stroke-width="1" />
   <text x="36" y="346" fill="#77797D" class="hud-xs">ACTIVE COLOR: #E34F26 (HTML)</text>
-  <text x="600" y="346" fill="#B99A63" class="hud-xs" text-anchor="middle">14D COMMITS: 18 · ORB RADIUS: 13.0PX · PADDLE: 191.8PX</text>
+  <text x="600" y="346" fill="#B99A63" class="hud-xs" text-anchor="middle">14D COMMITS: 21 · ORB RADIUS: 13.6PX · PADDLE: 199.6PX</text>
   <text x="1164" y="346" fill="#77797D" class="hud-xs" text-anchor="end">AUTO-TRACED ON COMMIT</text>
 </svg>
