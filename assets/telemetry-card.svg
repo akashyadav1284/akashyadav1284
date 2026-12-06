@@ -43,7 +43,7 @@
   <path d="M 1156 348 L 1178 348 L 1192 334 L 1192 312" stroke="#B99A63" stroke-width="1.4" />
 
   <text x="36" y="38" fill="#B99A63" class="mono-xs">04 // TELEMETRY INSTRUMENT — @AKASHYADAV1284</text>
-  <text x="1164" y="38" fill="#77797D" class="mono-xs" text-anchor="end">SYNCED 2026-12-06 06:21 UTC</text>
+  <text x="1164" y="38" fill="#77797D" class="mono-xs" text-anchor="end">SYNCED 2026-12-06 19:59 UTC</text>
   <line x1="36" y1="52" x2="1164" y2="52" stroke="#19191B" stroke-width="1" />
 
   <!-- Top 4 Metallic Gauges (No Duplicated Numbers!) -->
