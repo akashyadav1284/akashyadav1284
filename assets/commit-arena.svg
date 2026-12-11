@@ -58,7 +58,7 @@
 
   <!-- Top Telemetry Header -->
   <text x="36" y="38" fill="#E34F26" class="hud-xs">COMMIT BREAKOUT // LANGUAGE REACTOR ARENA</text>
-  <text x="1164" y="38" fill="#B9B9B9" class="hud-xs" text-anchor="end">LAST COMMIT: 80bd987 (HTML) · 2026-12-10 13:12 UTC</text>
+  <text x="1164" y="38" fill="#B9B9B9" class="hud-xs" text-anchor="end">LAST COMMIT: c14eef8 (HTML) · 2026-12-11 08:55 UTC</text>
   <line x1="36" y1="52" x2="1164" y2="52" stroke="#19191B" stroke-width="1" />
 
   <!-- Dynamic Language Bricks (Width & Height scaled by Real Language Usage) -->
@@ -66,7 +66,7 @@
 
   <!-- Live Commit Trajectory Trace (Colored by Latest Commit, Thickness by Commit Volume) -->
   <path d="M 180,215 L 390,241 L 600,203 L 810,229 L 1020,191" stroke="#E34F26" stroke-opacity="0.55" stroke-width="3.42" class="commit-trace" />
-  <circle cx="180" cy="215" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="180" y="204" fill="#E34F26" class="sha-txt" text-anchor="middle">80bd987 (HTML)</text><circle cx="390" cy="241" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="390" y="230" fill="#E34F26" class="sha-txt" text-anchor="middle">4a90d3f (HTML)</text><circle cx="600" cy="203" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="600" y="192" fill="#E34F26" class="sha-txt" text-anchor="middle">ca25583 (HTML)</text><circle cx="810" cy="229" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="810" y="218" fill="#E34F26" class="sha-txt" text-anchor="middle">f2e3efb (HTML)</text><circle cx="1020" cy="191" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="1020" y="180" fill="#E34F26" class="sha-txt" text-anchor="middle">929711d (HTML)</text>
+  <circle cx="180" cy="215" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="180" y="204" fill="#E34F26" class="sha-txt" text-anchor="middle">c14eef8 (HTML)</text><circle cx="390" cy="241" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="390" y="230" fill="#E34F26" class="sha-txt" text-anchor="middle">77143c7 (HTML)</text><circle cx="600" cy="203" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="600" y="192" fill="#E34F26" class="sha-txt" text-anchor="middle">80bd987 (HTML)</text><circle cx="810" cy="229" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="810" y="218" fill="#E34F26" class="sha-txt" text-anchor="middle">4a90d3f (HTML)</text><circle cx="1020" cy="191" r="4.5" fill="#E34F26" stroke="#030303" stroke-width="1.5" /><text x="1020" y="180" fill="#E34F26" class="sha-txt" text-anchor="middle">ca25583 (HTML)</text>
 
   <!-- Animated Reactor Orb (Color = Latest Commit Language, Size = 14D Commit Intensity) -->
   <g class="reactor-orb" filter="url(#orb-glow)">
